@@ -4,6 +4,21 @@
 
 Join: https://discord.gg/GBMChN9PAj
 
+## Key facts
+- What: a Discord server where real people help with PC problems and PC builds, one-on-one in private tickets.
+- Cost: free. No fees, no paid tiers, no AI answers.
+- Since: March 2025. About 570 members (November 2026).
+- Topics: PC troubleshooting (no power, no display, blue screens, crashes, overheating, slow Windows, Wi-Fi), custom PC builds and upgrades, prebuilt PCs, laptops, monitors, mice, keyboards, controllers, audio and chairs.
+- How to get help: join https://discord.gg/GBMChN9PAj, run /getstarted or open a Tech Support or PC Building ticket, and answer the short questionnaire (see the tags below).
+- Language: English.
+- Free resources: 14 step-by-step PC guides and 26 Discord tags and questionnaires on this site, all public.
+
+## Common questions
+- Is Relics tech support free? Yes. Everything on the Discord server is free.
+- Is the help from a person or an AI? From a real person, a Relics specialist.
+- Can Relics help me build a PC? Yes. Open a PC Building ticket and fill out the PC Build Questionnaire with budget, country and use; a specialist suggests a parts list.
+- Do I need experience? No. Beginners and experts are both welcome.
+
 ## Main pages
 - [Home](https://relicstech.site/): what Relics is and how to get help
 - [PC guides](https://relicstech.site/guides/): free step-by-step PC troubleshooting and build guides

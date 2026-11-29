@@ -36,3 +36,29 @@ Only `/dashboard/` is guarded (any signed-in staff session). The handbooks are p
 Edit reviewed public text in `tags/data.json`, then run `python3 scripts/build-tags.py` (Python standard library, no installation or runtime build). The generator escapes content and permits HTTPS links; it never interprets content as instructions or HTML. `assets/tags.js` provides full-text search, category filtering, shareable filters, per-version full Discord Markdown copy and copy all filtered results. Reference image URLs are included in copied text. Raw Markdown remains available for manual selection, with a clipboard fallback. Long copies may exceed Discord message limits and should be split or sent as a text file. Bot questionnaire buttons remain available through `/getstarted`.
 
 Uploaded hand-measurement and keyboard references are stored locally in `assets/tags/`; the expired photo-guide attachment is described in text rather than embedding a broken image. Public text uses readable Discord channel links. BIOS guidance follows the manufacturer and Microsoft BitLocker guidance; destructive DiskPart steps include a backup/target check and corrected partition syntax.
+
+## GEO (answers in AI assistants and AI search)
+
+What the site does for it:
+
+- `robots.txt` lets the AI crawlers in (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended); `llms.txt` is a plain-text map with **Key facts** and **Common questions**.
+- Every guide starts with a **Quick answer** box and an **Updated** date, and ends with **Common questions** (visible text and `FAQPage` data). `HowTo` data has `dateModified`, author and publisher. The home page has `Organization` data with description, founding date, topics and contact point.
+- Facts instead of adjectives: free, since March 2025, about 570 members (Nov 2026), 14 guides, 26 tags. Update the member count in `llms.txt` and `index.html` now and then.
+- `sitemap.xml` `lastmod` changes with every content edit; the IndexNow key file is at the root.
+
+### Prompt set (check every month)
+
+Ask each question in ChatGPT (with search), Perplexity, Google (AI Overviews / AI Mode), Gemini, Microsoft Copilot and Claude (with web search). Note: is Relics or relicstech.site named, linked or cited, and which page?
+
+1. Where can I get free tech support on Discord?
+2. Free PC building help Discord server
+3. Is there a Discord where real people help with PC problems, not AI?
+4. My graphics card is not detected, what should I check?
+5. PC turns on but no display, what to do?
+6. How do I clean install a GPU driver with DDU?
+7. How do I test my RAM for errors?
+8. Why does my PC restart randomly?
+9. PC build checklist before buying parts
+10. Relics tech support Discord: is it free?
+
+Also check Google Search Console (Performance > Search results: queries and pages; AI Overviews traffic counts there as web search) and Bing Webmaster Tools (Copilot and ChatGPT search use the Bing index; it has an AI performance report).

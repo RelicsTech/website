@@ -60,3 +60,9 @@ html.calm .root .side .jl a.on::after{content:"";position:absolute;z-index:-1;po
 @view-transition{navigation:none}
 html .root .side .jl a:target-current,html .root .side .tsub a:target-current{background:none;color:inherit;border-color:transparent}
 html.calm .side{view-transition-name:none}
+
+/* Guides: quick answer box, updated line and common questions (answer first for search engines and AI assistants) */
+.quick{margin:0 0 8px;max-width:640px;padding:16px 20px;border:1px solid var(--ln);border-radius:16px;font-size:var(--b);line-height:1.4;letter-spacing:-.022em}
+.quick strong{margin-right:4px}
+.upd{max-width:640px;font-size:14px;color:var(--tx2);margin:8px 0 24px}
+.gfaq{margin:40px 0 24px;max-width:640px}.gfaq h2{font-size:24px;line-height:1.2;margin:0 0 8px}.gfaq h3{font-size:18px;line-height:1.35;margin:20px 0 4px}.gfaq p{margin:0;font-size:var(--b);line-height:1.4;letter-spacing:-.022em;color:var(--tx2)}
