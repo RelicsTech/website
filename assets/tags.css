@@ -66,3 +66,8 @@ html.calm .side{view-transition-name:none}
 .quick strong{margin-right:4px}
 .upd{max-width:640px;font-size:14px;color:var(--tx2);margin:8px 0 24px}
 .gfaq{margin:40px 0 24px;max-width:640px}.gfaq h2{font-size:24px;line-height:1.2;margin:0 0 8px}.gfaq h3{font-size:18px;line-height:1.35;margin:20px 0 4px}.gfaq p{margin:0;font-size:var(--b);line-height:1.4;letter-spacing:-.022em;color:var(--tx2)}
+.gtab,.gsrc{margin:0 0 32px;max-width:640px}.gtab h2,.gsrc h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+.gtab table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.4}.gtab th,.gtab td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--ln)}
+.gsrc ul{margin:0;padding-left:22px;line-height:1.8}
+@media (max-width:560px){.gtab thead{display:none}.gtab table,.gtab tbody,.gtab tr,.gtab td{display:block}.gtab tr{padding:10px 0;border-bottom:1px solid var(--ln)}.gtab td{border:0;padding:2px 0}.gtab td::before{content:attr(data-label)": ";font-weight:600}}
+.gsrc a{color:var(--lk)}

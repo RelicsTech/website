@@ -1,0 +1,418 @@
+# Relics: full text of the PC guides
+
+Relics is a free, human-run tech support and PC building community on Discord: https://discord.gg/GBMChN9PAj
+
+## Blue Screen of Death: What to Do
+URL: https://relicstech.site/guides/blue-screen-bsod/
+Updated: 2026-12-03
+
+Quick answer: Note the stop code, then undo whatever changed last (driver, update, new hardware). If it keeps happening, run sfc /scannow and test the RAM and drive: most blue screens come from drivers, RAM or a failing drive.
+
+### Symptom and likely cause
+- Same stop code after a driver or Windows update | The update or driver | Roll back the driver or uninstall the update
+- Different stop codes at random | Unstable RAM | Turn off XMP/EXPO and test the RAM
+- Blue screens while gaming | Graphics driver, heat or power | Clean-install the driver and check temperatures
+- Stop code about disk or file system | Drive or file system errors | Back up, then check drive health
+
+### Steps
+1. Write down the stop code. Take a photo of the screen. Note the stop code, such as IRQL_NOT_LESS_OR_EQUAL or SYSTEM_SERVICE_EXCEPTION, and any file name shown.
+2. Undo recent changes. Think about what changed before the first blue screen: a new driver, program or part. Boot into Safe Mode and remove it or roll the driver back.
+3. Look at the crash dump. Windows saves crash files in C:\Windows\Minidump. A free tool like BlueScreenView shows which driver was involved.
+4. Repair the system files. Open Command Prompt as administrator and run sfc /scannow. Then run DISM /Online /Cleanup-Image /RestoreHealth and restart.
+5. Test the RAM and the drive. Bad memory and a failing drive are common causes. See our guide on testing RAM and check the drive with CrystalDiskInfo.
+6. Reinstall the graphics driver. If the stop code mentions video or nvlddmkm, do a clean GPU driver install as in our guide.
+
+### Common questions
+- What does the stop code on a blue screen mean? It names the kind of error, for example MEMORY_MANAGEMENT (often RAM) or IRQL_NOT_LESS_OR_EQUAL (often a driver). Search the exact code together with your hardware, or post it in a ticket.
+- Is one blue screen something to worry about? A single blue screen after an update or a new driver is usually harmless. Repeated blue screens point to a driver, RAM, drive or overheating problem and should be checked.
+- Where does Windows save crash dumps? Small dumps are in C:\Windows\Minidump. A full memory dump is C:\Windows\MEMORY.DMP. Attach the minidump files when you ask for help.
+- Do I have to reinstall Windows after a blue screen? Usually not. First undo recent changes, repair the system files and test the RAM and drive. Reinstall only if the crashes continue and the hardware tests pass.
+
+### Sources
+- Microsoft: unexpected restarts and stop code errors: https://support.microsoft.com/en-us/windows/experience/performance-optimization/troubleshooting-windows-unexpected-restarts-and-stop-code-errors
+- Microsoft: bug check code reference: https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-code-reference2
+
+## How to Test RAM for Errors
+URL: https://relicstech.site/guides/check-ram-for-errors/
+Updated: 2026-12-03
+
+Quick answer: Turn off XMP/EXPO, then run MemTest86 from a USB stick for at least 4 passes. Any error means a bad stick, slot or setting; test one stick at a time to find which.
+
+### Symptom and likely cause
+- Errors with XMP/EXPO on, none with it off | Memory profile not stable | Update the BIOS or run a lower speed
+- Errors follow one stick to every slot | Faulty stick | Replace the stick or kit
+- Errors only in one slot | Slot, board or CPU contact | Reseat the CPU and update the BIOS
+- No errors but crashes continue | Another cause | Check temperatures, drivers and power
+
+### Steps
+1. Turn off XMP first. Go into the BIOS and switch XMP or EXPO off. This shows whether the RAM works at its default speed.
+2. Run Windows Memory Diagnostic. Press Start, type Windows Memory Diagnostic, and choose to restart now. After the restart, Windows shows the result. It also saves it in Event Viewer.
+3. Use MemTest86 for a real test. Put MemTest86 on a USB stick, boot from it and let it run at least four passes. Any error means a faulty stick, slot or setting.
+4. Test one stick at a time. Take out all but one stick and test it. Then test each stick in the same slot, and then in another slot, to find the cause.
+5. Reseat the sticks. With the PC off and unplugged, remove the sticks and push them back in until both clips click.
+6. Replace what fails. If a stick errors in every slot, replace it, as most RAM has a long warranty. If every stick fails in one slot, the slot or the board is bad.
+
+### Common questions
+- How long should a RAM test run? At least 4 full passes of MemTest86, which can take several hours with 32 GB or more. A short run can miss errors that only show up when the RAM is warm.
+- Can XMP or EXPO cause RAM errors? Yes. The memory profile is an overclock. If the RAM passes without it but fails with it, use a lower speed or update the BIOS instead of replacing the sticks.
+- Is one RAM error already a problem? Yes. A healthy system shows zero errors. Retest at stock settings to find out whether the stick or the settings cause it.
+- Should I replace one stick or the whole kit? Replace the whole matched kit if you can, because mixed sticks can be unstable. Check the warranty first; kits are usually replaced together.
+
+### Sources
+- MemTest86 (official site): https://www.memtest86.com/
+
+## How to Clean-Install a GPU Driver
+URL: https://relicstech.site/guides/clean-gpu-driver-install/
+Updated: 2026-12-03
+
+Quick answer: Download the new driver, boot into Safe Mode, remove the old driver with Display Driver Uninstaller (DDU), restart and install the new driver while offline.
+
+### Symptom and likely cause
+- Switching between NVIDIA, AMD or Intel graphics | Old driver left behind | Clean install
+- Crashes or black screens after a driver update | Broken driver install | Clean install, or the previous driver version
+- Normal monthly update without problems | Nothing wrong | A regular install is enough
+
+### Steps
+1. Download the new driver first. Get the latest driver from NVIDIA, AMD or Intel directly. Save the installer, then disconnect from the internet so Windows can't install its own.
+2. Get DDU. Download Display Driver Uninstaller from its official site (Wagnardsoft). Extract it to a folder.
+3. Boot into Safe Mode. Hold Shift while clicking Restart, then Troubleshoot, Advanced options, Startup Settings, and press 4 for Safe Mode.
+4. Run DDU. Choose your GPU brand and click "Clean and restart". Leave the default options on.
+5. Install the new driver. After the restart, run the driver installer you saved and pick a custom or clean installation if offered. Reconnect to the internet when it's done.
+
+### Common questions
+- When do I need a clean GPU driver install? After switching between NVIDIA, AMD and Intel cards, or when crashes, black screens or stutter started after a driver update. For normal updates the installer is enough.
+- Is DDU safe to use? Yes, when downloaded from the official Wagnardsoft site and run in Safe Mode. It only removes display drivers; it does not touch your files.
+- Do I lose files or games with DDU? No. DDU removes graphics drivers and their settings, not your files or games. Driver settings such as custom profiles are reset.
+- Why disconnect the internet during a clean install? So Windows Update does not install its own graphics driver before you install the one you downloaded.
+
+### Sources
+- Wagnardsoft: Display Driver Uninstaller (official): https://www.wagnardsoft.com/display-driver-uninstaller-ddu
+- NVIDIA drivers: https://www.nvidia.com/en-us/drivers/
+- AMD drivers: https://www.amd.com/en/support/download/drivers.html
+
+## Games Stutter or Low FPS? Fix It
+URL: https://relicstech.site/guides/games-stutter-low-fps/
+Updated: 2026-12-03
+
+Quick answer: Make sure the game runs on the graphics card and the monitor is plugged into it, then check temperatures, update the GPU driver, turn on XMP/EXPO with two RAM sticks in dual channel and lower the heaviest settings.
+
+### Symptom and likely cause
+- Low FPS in every game | Wrong GPU, driver or power mode | Check which GPU is used and update the driver
+- FPS drops after some minutes | Heat | Check temperatures and clean the dust
+- Short freezes while loading new areas | Slow drive, low RAM or shader compiling | Install on an SSD and close background programs
+- FPS barely changes at lower resolution | CPU limit | Lower CPU-heavy settings
+
+### Steps
+1. Check that the right GPU is used. The monitor must be plugged into the graphics card. On a laptop, set the game to High performance in Settings, System, Display, Graphics.
+2. Check temperatures and clocks. If the CPU or GPU gets very hot, it slows itself down. Watch both in HWiNFO while you play.
+3. Update the graphics driver. Install the newest driver, or do a clean install as in our guide if the problem started after an update.
+4. Close background programs. Close browsers, overlays and recording tools that you don't need while you play.
+5. Check the RAM setup. Use two sticks in the slots your manual recommends, and turn on XMP or EXPO in the BIOS so the RAM runs at its rated speed.
+6. Adjust the game settings. Lower the resolution or the preset, and cap the FPS slightly under your monitor's refresh rate. Install the game on an SSD.
+
+### Common questions
+- Why does my game stutter even with high FPS? Stutter is usually uneven frame times, not low FPS. Common causes are shader compilation, single-channel RAM, background apps, a nearly full drive or a CPU at 100%.
+- Does more RAM fix low FPS? Only if the game uses more than you have. 16 GB is enough for most games, 32 GB for heavy ones; two sticks in dual channel matter more than extra capacity.
+- How do I know if my CPU or GPU is the limit? Lower the resolution. If FPS stays about the same, the CPU limits. If FPS rises clearly, the graphics card limits.
+- Should RAM run in two sticks? Yes, two matching sticks in the slots the motherboard manual names run in dual channel, which often improves frame times.
+
+### Sources
+- Microsoft: tips to improve PC performance: https://support.microsoft.com/en-us/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows
+- NVIDIA drivers: https://www.nvidia.com/en-us/drivers/
+- AMD drivers: https://www.amd.com/en/support/download/drivers.html
+
+## Graphics Card Not Detected: What to Check
+URL: https://relicstech.site/guides/gpu-not-detected/
+Updated: 2026-12-03
+
+Quick answer: Most of the time it is seating or power: reseat the card until the slot clicks, plug in every PCIe power connector without splitters, and plug the monitor into the graphics card, not the motherboard.
+
+### Symptom and likely cause
+- Not in BIOS and not in Windows | Seating, power, slot or dead card | Reseat, check power cables, try another slot or PC
+- In BIOS but not in Windows | Driver | Clean-install the driver
+- Shown as Microsoft Basic Display Adapter | No proper driver installed | Install the driver from NVIDIA, AMD or Intel
+- Disappears under load | Power or heat | Check PSU, cables and temperatures
+
+### Steps
+1. Look in Device Manager and the BIOS. Open Device Manager and check Display adapters. In the BIOS, look for the card among the PCIe devices.
+2. Reseat the card. Power off, unplug, and push the card into the slot until the clip clicks. Make sure the card is screwed to the case.
+3. Check all power cables. Plug in every PCIe power connector of the card. Avoid splitters. With a 12-pin cable, push it in all the way.
+4. Check the monitor cable. The cable must be in the graphics card, not in the motherboard.
+5. Install the driver cleanly. Do a clean driver install as in our guide, so old files don't block the card.
+6. Update the BIOS and check PCIe. Update the BIOS. Make sure the slot is not set to a mode your card can't use, and turn on Above 4G Decoding if the board offers it.
+7. Test the card elsewhere. If you can, try the card in another PC. That shows whether the card or the system is at fault.
+
+### Common questions
+- Why does the BIOS see the GPU but Windows does not? Then the hardware works and the driver is the problem. Do a clean driver install with DDU and install the newest driver from NVIDIA, AMD or Intel.
+- Can a bad PCIe slot stop the GPU from being detected? Yes. Try another full-length slot, check the slot mode in the BIOS, and update the BIOS, especially with a new card in an older board.
+- Do I need to install a new graphics card in a special slot? Use the full-length slot closest to the CPU, which the motherboard manual lists as the main graphics slot.
+- How do I know the card gets power? Every power socket on the card needs its own fully seated plug. Fans that stay still at idle are normal on many cards, so they do not prove a power fault.
+
+### Sources
+- NVIDIA drivers: https://www.nvidia.com/en-us/drivers/
+- AMD drivers: https://www.amd.com/en/support/download/drivers.html
+- Wagnardsoft: Display Driver Uninstaller (official): https://www.wagnardsoft.com/display-driver-uninstaller-ddu
+
+## CPU Too Hot? How to Fix High Temps
+URL: https://relicstech.site/guides/high-cpu-temperature/
+Updated: 2026-12-03
+
+Quick answer: Measure the temperature under load first. If it goes above about 90 °C, clean the dust, check the cooler is mounted evenly with the plastic film removed, replace old thermal paste and set a fan curve.
+
+### Symptom and likely cause
+- Hot right after boot, idle | Cooler not mounted, pump or fan not running | Check the mount, plastic film and fan or pump
+- Slowly got hotter over months | Dust or old thermal paste | Clean, then replace the paste
+- Hot only under heavy load | Weak cooler, airflow or high power limits | Improve airflow and check BIOS power settings
+
+### Steps
+1. Measure first. Use HWiNFO and note the idle and load temperatures. Roughly 30 to 50 °C idle and 60 to 85 °C in games is normal. Around 95 °C the CPU slows itself down.
+2. Clean the dust. Shut the PC down and unplug it. Blow dust out of the fans and heatsinks with compressed air. Hold the fan blades still so they don't overspin.
+3. Check the cooler mount. The cooler must sit flat and tight on the CPU. Remove any plastic film from the cold plate. An AIO pump must be plugged into a pump header and run at full speed.
+4. Replace the thermal paste. If the paste is several years old or you remounted the cooler, clean it off and apply a pea-sized dot of new paste.
+5. Fix airflow and fan curve. Use front fans as intake and rear or top fans as exhaust. Set a fan curve in the BIOS so the fans speed up as the CPU gets warmer.
+6. Check BIOS power settings. Turn off overclocks and automatic overvoltage. A small undervolt or lower power limit can cut the temperature a lot.
+
+### Common questions
+- What CPU temperature is too high? Under gaming load 60-85 °C is normal for most CPUs. Many modern CPUs boost until about 90-95 °C by design; constant throttling at that limit or high idle temperatures mean the cooling needs work.
+- How often should I replace thermal paste? Usually only every few years, or whenever the cooler is removed. Old, dried paste can raise temperatures by several degrees.
+- Does a high CPU temperature damage the processor? Modern processors slow themselves down or shut off before damage. Constant throttling still costs performance, so fix the cooling.
+- Which tool shows CPU temperature? HWiNFO is a common free monitoring tool. Look at the CPU package temperature while idle and under load.
+
+### Sources
+- HWiNFO (official site): https://www.hwinfo.com/
+
+## PC Fans Too Loud? How to Quiet Them
+URL: https://relicstech.site/guides/loud-pc-fans/
+Updated: 2026-12-03
+
+Quick answer: Find which fan is loud, clean the dust, check that the temperatures are normal, then set a smoother fan curve in the BIOS or Fan Control. A fan that rattles or grinds should be replaced.
+
+### Symptom and likely cause
+- Loud only in games | Normal load or high temperatures | Check temperatures and set a fan curve
+- Loud at idle | Background load, dust or fixed fan speed | Check Task Manager and BIOS fan mode
+- Rattling or grinding | Loose part, cable or worn bearing | Secure cables or replace the fan
+- High-pitched whine only under load | Often coil whine, not a fan | Limit the frame rate
+
+### Steps
+1. Find the noisy part. Check the fan speeds in HWiNFO and listen closely. The graphics card, the CPU cooler, the case fans and the power supply can all be the source.
+2. Clean the dust. Shut the PC down and blow the dust out of the fans, filters and heatsinks. Hold the fan blades still while you do it.
+3. Check the temperatures. If the CPU or GPU is hot, the fans have to spin fast. Fix the cooling first, see our guide on high CPU temperatures.
+4. Set a smoother fan curve. In the BIOS or a tool like Fan Control, set a low speed at idle and raise it slowly with the temperature. Big jumps make the noise come and go.
+5. Check for rattles. Tighten loose screws and move cables away from the fan blades. Rubber fan mounts cut vibration.
+6. Replace a worn fan. Grinding or clicking means a worn bearing. Replace it with a fan of the same size, usually 120 or 140 mm.
+
+### Common questions
+- Why are my PC fans loud all the time? Common causes are dust, a fan curve that is too steep, a CPU that runs hot, or a fan set to 100% because it is plugged into the wrong header.
+- Is a loud GPU fan during games normal? Some noise under load is normal. Very loud fans at low load, or fans that ramp up and down all the time, can be improved with a custom fan curve or by cleaning the card.
+- Can I control fan speeds in Windows? Yes, with the motherboard maker's software or the free tool Fan Control. A fan curve in the BIOS works without any software.
+- Is it safe to stop a fan to find the noise? Only for a second or two on a case fan, without touching the blades hard. Never run the PC without the CPU cooler fan.
+
+### Sources
+- Fan Control (official site): https://getfancontrol.com/
+
+## No Display or Black Screen: What to Check
+URL: https://relicstech.site/guides/no-display-black-screen/
+Updated: 2026-12-03
+
+Quick answer: Check the monitor input and cable, plug the monitor into the graphics card instead of the motherboard, then reseat the GPU and RAM and read the motherboard debug LEDs (CPU, DRAM, VGA, BOOT).
+
+### Symptom and likely cause
+- Monitor says No signal | Cable, input or wrong port | Use the graphics card port and select the input
+- Black screen after the Windows logo | Graphics driver | Boot Safe Mode and clean-install the driver
+- Debug LED stays on DRAM | RAM | Reseat, test one stick
+- Debug LED stays on VGA | Graphics card | Reseat and check its power cables
+
+### Steps
+1. Check the monitor and the cable. Make sure the monitor is on and set to the right input (HDMI or DisplayPort). Try another cable, or another monitor or TV.
+2. Use the graphics card port. If you have a graphics card, plug the cable into the card, not into the motherboard.
+3. Reseat the graphics card. Push the card into the PCIe slot until the clip clicks. Plug in all of its power cables fully.
+4. Reseat the RAM. Remove the sticks and press them back in until both clips click. Try one stick at a time.
+5. Look at the motherboard lights. Many boards have small LEDs or a code display for CPU, DRAM, VGA and BOOT. The one that stays on shows where the start fails.
+6. Reset the BIOS. Unplug the PC and take out the coin cell battery for one minute, or use the CLR_CMOS jumper, then try again.
+
+### Common questions
+- My PC turns on but there is no display. What is the most common cause? The monitor cable in the motherboard port instead of the graphics card, followed by RAM that is not fully seated. The debug LED that stays lit shows which part failed.
+- Can a BIOS reset fix a black screen? Yes, after a failed overclock, wrong RAM settings or a changed display setting. Reset CMOS with the jumper or by removing the battery, as described in the motherboard manual.
+- How long should I wait on first boot of a new build? The first start can take a few minutes while the board trains the memory, especially with DDR5. Wait before powering off.
+- Can I test without a graphics card? Only if the CPU has integrated graphics. Then remove the card and use the motherboard display port.
+
+### Sources
+- Microsoft: Windows boot issues troubleshooting: https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting
+
+## PC Build Checklist Before You Buy
+URL: https://relicstech.site/guides/pc-build-checklist/
+Updated: 2026-12-03
+
+Quick answer: Decide budget and use first, then check that the CPU socket matches the motherboard, the RAM type (DDR4 or DDR5) matches the board, the power supply has headroom and the GPU and cooler fit in the case.
+
+### What to check
+- CPU and motherboard | Same socket, supported chipset | BIOS may need an update for a new CPU
+- RAM and motherboard | DDR4 or DDR5 as the board requires | Buy one matched kit
+- Graphics card and case | Card length and thickness fit | Check power connectors too
+- Cooler and case | Cooler height or radiator size fits | Check RAM clearance
+- Power supply | Enough wattage for CPU plus GPU with headroom | Follow the GPU maker's recommendation
+
+### Steps
+1. Set the budget and the use. Decide what the PC is for (gaming, work, both) and a total price. For gaming, spend most on the graphics card.
+2. Check the CPU socket. The CPU and motherboard must use the same socket, and the BIOS must support that CPU.
+3. Check the RAM type. The board is either DDR4 or DDR5. They don't fit each other. Two sticks are better than one for speed.
+4. Size the power supply. Use the graphics card maker's recommended wattage. Buy a known brand, because a cheap PSU can damage other parts.
+5. Check case fit. Check the graphics card length, CPU cooler height and radiator size against the case specs.
+6. Plan storage and cooling. Use an NVMe SSD for Windows. Make sure the case has airflow and the cooler suits the CPU.
+
+### Common questions
+- How should I split my PC build budget? For gaming the graphics card usually gets the largest share, about a third or more. Do not save on the power supply; a good unit protects every other part.
+- How do I check if my PC parts are compatible? Match the CPU socket and chipset to the motherboard, the RAM type to the board, the GPU length and cooler height to the case, and the PSU wattage and connectors to the GPU.
+- Can I reuse parts from my old PC? Often yes: case, drives and sometimes the power supply. Check the age and quality of the power supply before using it with a new graphics card.
+- What do I need besides the parts? A screwdriver, a USB stick for installing Windows, and thermal paste if the cooler comes without it.
+
+### Sources
+- PCPartPicker (compatibility check): https://pcpartpicker.com/
+
+## PC Restarts Randomly? Find the Cause
+URL: https://relicstech.site/guides/pc-restarts-randomly/
+Updated: 2026-12-03
+
+Quick answer: Check temperatures under load, turn off automatic restart so you can read the error, look at the crash log in Event Viewer, then remove overclocks and XMP and test the RAM and power supply.
+
+### Symptom and likely cause
+- Restarts only under load | Power supply or heat | Check temperatures and power cables
+- Blue screen flashes before restart | Driver, RAM or drive | Turn off automatic restart and read the code
+- Restarts at idle too | RAM settings or BIOS | Turn off XMP/EXPO and update the BIOS
+- Event 41 Kernel-Power in the log | Windows only saw an unclean shutdown | Look for errors just before it
+
+### Steps
+1. Check the temperatures. Install HWiNFO or HWMonitor and watch the temperatures under load. A CPU above about 90 °C or a graphics card above about 85 °C points to a cooling problem.
+2. Stop the automatic restart. Press Win+R, type sysdm.cpl, open Advanced, then Startup and Recovery, Settings. Untick "Automatically restart" so you can read the error next time.
+3. Read the crash log. Open Event Viewer, then Windows Logs, then System. Look for "Kernel-Power" event 41 and the events just before it.
+4. Test the power supply. Reseat the 24-pin and 8-pin cables. If restarts happen when you start a game, a weak or old power supply is a likely cause. Try another one if you can.
+5. Remove overclocks and XMP. Reset the BIOS to defaults and turn off XMP or EXPO. If the restarts stop, the memory profile or overclock was unstable.
+6. Test the RAM. Run a memory test, see our guide on testing RAM, and update the BIOS and the graphics driver.
+
+### Common questions
+- Why does my PC restart without a blue screen? A restart with no error screen often points to the power supply, overheating or an unstable overclock. Kernel-Power 41 in Event Viewer only says power was lost, not why.
+- Can a bad power supply cause random restarts? Yes, especially under load like gaming. Swapping in a known-good power supply is the most reliable test.
+- Does Kernel-Power 41 mean my power supply is broken? No. It only records that Windows did not shut down cleanly. The cause can be power, heat, a crash or a held power button.
+- Where do I read the crash log? Open Event Viewer, then Windows Logs and System, and look at the errors from the minutes before the restart.
+
+### Sources
+- Microsoft: unexpected restarts and stop code errors: https://support.microsoft.com/en-us/windows/experience/performance-optimization/troubleshooting-windows-unexpected-restarts-and-stop-code-errors
+
+## PC Won't Turn On? Quick Checks
+URL: https://relicstech.site/guides/pc-wont-turn-on/
+Updated: 2026-12-03
+
+Quick answer: Check the wall socket and the switch on the back of the power supply, reseat the 24-pin and CPU power cables, then strip the PC to CPU, one RAM stick and the GPU to find the faulty part.
+
+### Symptom and likely cause
+- No lights, no fans | Power: socket, PSU switch, front panel header | Check power from the wall to the board
+- Fans twitch, then stop | Short, CPU power cable or faulty part | Strip down to the minimum
+- Fans spin, no picture | RAM, graphics card or display cable | Check debug LEDs and reseat
+- Turns on, then off after seconds | Cooler or power problem | Check cooler mount and CPU cable
+
+### Steps
+1. Check the power source. Plug the PC into a different wall socket without a power strip. Make sure the switch on the back of the power supply (PSU) is on (I, not O).
+2. Reseat the power cables. Push the 24-pin motherboard cable and the 8-pin CPU cable in firmly. Both must click. Also check the front-panel power button header.
+3. Strip it down. Unplug everything except the CPU, one RAM stick, power and the monitor. Boot it. Add parts back one at a time.
+4. Reseat the RAM. Remove the sticks and press them back in until both clips click. Try one stick per slot if it still fails.
+5. Check the display cable. Plug the monitor into the graphics card, not the motherboard, unless you have no graphics card.
+6. Reset the BIOS. Unplug the PC and take out the coin cell battery for one minute, or use the CLR_CMOS jumper. Put it back and try again.
+
+### Common questions
+- My PC has no lights and no fans. What should I check first? The socket, the power strip, the switch on the back of the power supply and the case front panel cable. A dead power supply is the most common hardware cause.
+- The fans spin but nothing happens. What does that mean? The power supply works, but the PC does not finish starting. Look at the motherboard debug LEDs, reseat the RAM and reset the BIOS.
+- How can I tell if the power button is broken? Unplug the front panel button cable and briefly bridge the two power switch pins on the motherboard with a screwdriver. If the PC starts, the button or its cable is faulty.
+- Should I open the power supply to check it? No. Never open a power supply; it can hold dangerous voltage. Test with a known good unit instead.
+
+### Sources
+- Microsoft: Windows boot issues troubleshooting: https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting
+
+## SSD or Drive Not Showing Up: Fix It
+URL: https://relicstech.site/guides/ssd-not-showing/
+Updated: 2026-12-03
+
+Quick answer: Check that the BIOS lists the drive. If it does, open Disk Management: a new drive must be initialized (GPT) and formatted before it shows up in File Explorer.
+
+### Symptom and likely cause
+- Missing in BIOS | Cable, slot, disabled port or dead drive | Reseat, try another slot or port
+- In Disk Management as Not Initialized | New drive | Initialize and create a volume
+- Has a volume but no letter | No drive letter | Assign a letter
+- Shows as RAW | Damaged or unknown file system | Do not format if it holds data; ask first
+
+### Steps
+1. Check the BIOS first. If the BIOS lists the drive, the hardware works and the problem is in Windows. If not, check the connection.
+2. Check cables and slot. A SATA drive needs a data cable and a power cable. An NVMe drive must sit fully in the M.2 slot and be screwed down. Some boards turn off SATA ports when an M.2 slot is used, so check the manual.
+3. Open Disk Management. Press Win+X and open Disk Management. A new drive shows as not initialized or as unallocated space.
+4. Initialize and format a new drive. Right-click the drive, initialize it as GPT, then create a new simple volume. This deletes everything on it, so only do it on an empty drive.
+5. Assign a drive letter. If the drive is healthy but has no letter, right-click it and use Change Drive Letter and Paths.
+6. Update drivers and try another port. Install the chipset and storage drivers from your motherboard maker, and try another port or another PC.
+
+### Common questions
+- Why is my new SSD not showing in File Explorer? New drives come without a partition. Initialize the disk as GPT in Disk Management, create a new volume and give it a drive letter.
+- Why is my M.2 SSD not detected in the BIOS? Check that it is in a slot that supports its type (NVMe or SATA), that the screw holds it flat, and that the slot is not disabled because it shares lanes with SATA ports.
+- Does initializing a drive delete data? Initializing is meant for new drives. If the drive holds data you need, do not initialize or format it; recover the data first.
+- Why does one SATA port stop working after adding an M.2 SSD? Many boards share lanes between M.2 slots and SATA ports. The motherboard manual lists which port is disabled.
+
+### Sources
+- Microsoft: initialize new disks: https://learn.microsoft.com/en-us/windows-server/storage/disk-management/initialize-new-disks
+- CrystalDiskInfo (official site): https://crystalmark.info/en/software/crystaldiskinfo/
+
+## Wi-Fi Slow or Dropping? How to Fix It
+URL: https://relicstech.site/guides/wifi-slow-or-dropping/
+Updated: 2026-12-03
+
+Quick answer: Test with a cable or another device to see if the router or the PC is the problem, restart both, use the 5 GHz band closer to the router, update the Wi-Fi driver and turn off power saving for the adapter.
+
+### Symptom and likely cause
+- All devices slow | Router or internet provider | Restart the router and test by cable
+- Only this PC slow | Adapter driver, antennas or power saving | Update the driver, attach antennas
+- Fast near the router, slow far away | Weak signal | Move closer, use 5 GHz only at short range
+- Drops after sleep or idle | Adapter power saving | Turn power saving off
+
+### Steps
+1. Test another way. Connect the PC with a network cable, or test another device on the same Wi-Fi. This shows whether the problem is the PC or the network.
+2. Restart router and PC. Unplug the router for 30 seconds, plug it back in and restart the PC.
+3. Use 5 GHz and get closer. Connect to the 5 GHz network if you have one. It is faster, but walls weaken it, so move closer or move the router.
+4. Update the network driver. Download the Wi-Fi driver from the maker of your motherboard or adapter and install it.
+5. Turn off adapter power saving. Open Device Manager, then Network adapters, open the Wi-Fi adapter, go to Power Management and untick "Allow the computer to turn off this device".
+6. Change the router channel. In the router settings, pick a less crowded channel, or set it to auto. On 2.4 GHz, channels 1, 6 and 11 work best.
+7. Reset the network. As a last step, use Settings, Network and internet, Advanced network settings, Network reset, then restart.
+
+### Common questions
+- Why is Wi-Fi slow only on my PC? Usually the driver, power saving on the adapter, a weak antenna (or missing antennas on the back of the PC) or the 2.4 GHz band. Other devices being fast rules out the router.
+- Is 5 GHz Wi-Fi better than 2.4 GHz? 5 GHz is faster and less crowded but has shorter range and goes through walls less well. Close to the router, 5 GHz is almost always better.
+- Do the antennas on a motherboard matter? Yes. Without the two antennas screwed on, signal and speed are often very poor.
+- Is a network cable better than Wi-Fi for gaming? Usually yes. A cable gives more stable latency and avoids interference.
+
+### Sources
+- Microsoft: fix Wi-Fi connection issues: https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows
+
+## Windows 11 Running Slow? Quick Fixes
+URL: https://relicstech.site/guides/windows-11-running-slow/
+Updated: 2026-12-03
+
+Quick answer: Restart and install updates, check Task Manager for apps using CPU, memory or disk, turn off startup apps, free disk space, check the drive health, scan for malware and set the power mode to Best performance.
+
+### Symptom and likely cause
+- Slow right after startup | Too many startup apps | Disable them in Task Manager
+- Disk at 100% all the time | Slow or failing drive, indexing or updates | Check drive health, move to an SSD
+- Memory nearly full | Not enough RAM for the programs | Close apps or add RAM
+- Fan loud while doing nothing | Background process or malware | Check Task Manager and scan
+
+### Steps
+1. Restart and update. Restart the PC and install all pending updates in Settings, then Windows Update. Many slowdowns come from an update that is half installed.
+2. Find what uses the resources. Press Ctrl+Shift+Esc to open Task Manager. Sort by CPU, Memory and Disk to see what is heavy. Open the Startup apps tab and turn off what you don't need.
+3. Free some disk space. Keep at least 15 percent of the system drive free. Use Settings, System, Storage, and clean the temporary files.
+4. Check the drive. Windows should be on an SSD. Check the drive health with CrystalDiskInfo. A drive at 100 percent usage in Task Manager is a bad sign.
+5. Scan for malware. Open Windows Security and run a full scan. A Microsoft Defender Offline scan can also catch hidden threats.
+6. Set the power mode. Go to Settings, System, Power and choose Best performance. On a laptop, plug in the charger.
+
+### Common questions
+- Why is Windows 11 slow on a new PC? Often updates running in the background, preinstalled apps that start with Windows, or a power mode set to save energy. Give it a day of updates, then check startup apps.
+- Does an SSD make Windows 11 faster? Yes. Windows on a hard drive is the most common cause of a slow PC; moving it to an SSD makes starting and opening programs much faster.
+- Do registry cleaners speed up Windows? No noticeable gain, and they can break things. Skip them.
+- How much free space should the system drive have? Keep a good margin free, roughly 10 to 20 percent, so updates and temporary files have room.
+
+### Sources
+- Microsoft: tips to improve PC performance: https://support.microsoft.com/en-us/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows
+- CrystalDiskInfo (official site): https://crystalmark.info/en/software/crystaldiskinfo/

@@ -219,27 +219,48 @@ body = f'''<div id="top" class="kick" style="{K}">Tags</div><h1 style="{H1}">PC 
 ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 ET.register_namespace('', ns)
 tree = ET.parse(ROOT/'sitemap.xml')
+lastmod = {}
 for url in list(tree.getroot()):
     loc = url.find('{'+ns+'}loc')
     if loc is not None and loc.text.startswith(ORIGIN+'/tags/'):
+        lastmod[loc.text] = url.find('{'+ns+'}lastmod').text
         tree.getroot().remove(url)
 for path in ['/tags/']+['/tags/'+e['slug']+'/' for e in ENTRIES]:
     url = ET.SubElement(tree.getroot(), '{'+ns+'}url')
     ET.SubElement(url, '{'+ns+'}loc').text = ORIGIN+path
-    ET.SubElement(url, '{'+ns+'}lastmod').text = '2026-11-24'
+    ET.SubElement(url, '{'+ns+'}lastmod').text = lastmod.get(ORIGIN+path, '2026-11-24')
 ET.indent(tree, space='  ')
 tree.write(ROOT/'sitemap.xml', encoding='utf-8', xml_declaration=True)
 print(f'Built library and {len(ENTRIES)} tag pages; sitemap updated.')
 
 # llms.txt: plain-language site map for AI assistants (generated together with the tags)
 guide_links = re.findall(r'<a class="card" href="(/guides/[^"]+/)"[^>]*><div[^>]*>([^<]+)</div><div[^>]*>([^<]+)</div>', GUIDES)
+FACTS = [
+    "## Key facts",
+    "- What: a Discord server where real people help with PC problems and PC builds, one-on-one in private tickets.",
+    "- Cost: free. No fees, no paid tiers, no AI answers.",
+    "- Since: March 2025. About 580 members (December 2026).",
+    "- Topics: PC troubleshooting (no power, no display, blue screens, crashes, overheating, slow Windows, Wi-Fi), custom PC builds and upgrades, prebuilt PCs, laptops, monitors, mice, keyboards, controllers, audio and chairs.",
+    "- How to get help: join https://discord.gg/GBMChN9PAj, run /getstarted or open a Tech Support or PC Building ticket, and answer the short questionnaire (see the tags below).",
+    "- Language: English.",
+    "- Free resources: 14 step-by-step PC guides and 26 Discord tags and questionnaires on this site, all public.",
+    "",
+    "## Common questions",
+    "- Is Relics tech support free? Yes. Everything on the Discord server is free.",
+    "- Is the help from a person or an AI? From a real person, a Relics specialist.",
+    "- Can Relics help me build a PC? Yes. Open a PC Building ticket and fill out the PC Build Questionnaire with budget, country and use; a specialist suggests a parts list.",
+    "- Do I need experience? No. Beginners and experts are both welcome.",
+    ""
+]
 lines = ["# Relics", "",
          "> Relics is a free, human-run tech support and PC building community on Discord. Specialists help with PC troubleshooting, builds and peripherals. No AI support, no fees.", "",
          "Join: https://discord.gg/GBMChN9PAj", "",
+         *FACTS,
          "## Main pages", f"- [Home]({ORIGIN}/): what Relics is and how to get help",
          f"- [PC guides]({ORIGIN}/guides/): free step-by-step PC troubleshooting and build guides",
          f"- [Tags & questionnaires]({ORIGIN}/tags/): Discord tags and PC help questionnaires with full copyable text",
-         f"- [Staff handbooks]({ORIGIN}/handbook/): how the Relics team works", "", "## PC guides"]
+         f"- [Staff handbooks]({ORIGIN}/handbook/): how the Relics team works",
+         f"- [Full guide text]({ORIGIN}/llms-full.txt): every PC guide in one plain-text file", "", "## PC guides"]
 lines += [f"- [{html.unescape(t)}]({ORIGIN}{u}): {html.unescape(d)}" for u, t, d in guide_links]
 lines += ["", "## Discord tags and questionnaires"]
 lines += [f"- [{e['title']}]({ORIGIN}/tags/{e['slug']}/): {e['description']}" for e in ENTRIES]

@@ -11,6 +11,9 @@ User-agent: ChatGPT-User
 User-agent: ClaudeBot
 User-agent: Claude-SearchBot
 User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-User
+User-agent: Applebot-Extended
 User-agent: Google-Extended
 Allow: /
 Disallow: /dashboard/

@@ -43,7 +43,8 @@ What the site does for it:
 
 - `robots.txt` lets the AI crawlers in (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended); `llms.txt` is a plain-text map with **Key facts** and **Common questions**.
 - Every guide starts with a **Quick answer** box and an **Updated** date, and ends with **Common questions** (visible text and `FAQPage` data). `HowTo` data has `dateModified`, author and publisher. The home page has `Organization` data with description, founding date, topics and contact point.
-- Facts instead of adjectives: free, since March 2025, about 570 members (Nov 2026), 14 guides, 26 tags. Update the member count in `llms.txt` and `index.html` now and then.
+- Symptom tables, extra questions and official sources per guide live in `guides/extra.json`; run `python3 scripts/build-geo.py` after editing (set `DATE` there). It also writes `llms-full.txt`. Run `scripts/build-tags.py` first when both change. `llms.txt` facts are in `build-tags.py`.
+- Facts instead of adjectives: free, since March 2025, about 580 members (Dec 2026), 14 guides, 26 tags. Update the member count in `llms.txt` and `index.html` now and then.
 - `sitemap.xml` `lastmod` changes with every content edit; the IndexNow key file is at the root.
 
 ### Prompt set (check every month)
