@@ -8,6 +8,7 @@ Static site for [relicstech.site](https://relicstech.site), served by GitHub Pag
 | `handbook/` | Public handbooks: hub, `specialist/` and `moderation/` (`noindex`, not in the sitemap) |
 | `guides/` | Short public PC help guides (hub + 8 guides, HowTo structured data), listed in the sitemap |
 | `assets/og/` | One 1200x630 share image per page (referenced by og:image/twitter:image) |
+| `apply/` | Staff application and ban appeal forms (`staff/`, `appeal/`; `noindex`, not linked). Questions, on/off and submissions come from the dashboard server; `forms.js`/`forms.css` are copies from the bot-dashboard repository |
 | `dashboard/` | Staff dashboard placeholder, the only page behind login |
 | `login/` | Staff login page (Discord) |
 | `assets/main.css`, `site.js` | Landing page styling; theme toggle, pointer effects, smooth scrolling (all pages) |
