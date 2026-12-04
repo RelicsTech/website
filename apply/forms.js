@@ -5,6 +5,7 @@ const bar = document.getElementById("bar");
 const source = document.body.dataset.source;
 const target = document.body.dataset.submit || location.pathname;
 const assets = document.currentScript.src.replace(/\/[^/]*$/, "");
+const gonePage = document.body.dataset.missing;
 
 function el(tag, attrs, ...children) {
   const node = document.createElement(tag);
@@ -17,8 +18,11 @@ function el(tag, attrs, ...children) {
   return node;
 }
 
-const head = (title, text) => el("header", { class: "head" }, el("img", { src: assets + "/mark.png", alt: "" }),
-  el("h1", null, title), text ? el("p", null, text) : null);
+const head = (title, text, ...facts) => el("header", { class: "head" },
+  el("div", { class: "logo" }, el("img", { src: assets + "/mark.png", alt: "" })),
+  el("span", { class: "eyebrow" }, "Relics · Tech Support"),
+  el("h1", null, title), text ? el("p", null, text) : null,
+  facts.length ? el("ul", { class: "facts" }, facts.map((fact) => el("li", null, fact))) : null);
 
 function show(...nodes) {
   app.replaceChildren(...nodes);
@@ -27,7 +31,8 @@ function show(...nodes) {
 
 function overview(data) {
   show(head("Relics forms", "Choose a form."), ...data.list.map((form) =>
-    el("a", { class: "card choice", href: form.href }, el("strong", null, form.title), el("span", null, form.description))));
+    el("a", { class: "card choice", href: form.href }, el("strong", null, form.title), el("span", null, form.description),
+      el("i", { class: "arrow", "aria-hidden": "true" }, "→"))));
 }
 
 function render(form) {
@@ -45,7 +50,7 @@ function render(form) {
       const inputs = item.options.map((option) => el("input", { type: one ? "radio" : "checkbox", name, value: option }));
       const saved = [].concat(draft[item.id] || []);
       inputs.forEach((input) => { input.checked = saved.includes(input.value); });
-      control = el("div", { class: "options" }, inputs.map((input, i) => el("label", { class: "option" }, input, el("span", null, item.options[i]))));
+      control = el("div", { class: item.type === "confirm" ? "options confirm" : "options" }, inputs.map((input, i) => el("label", { class: "option" }, input, el("span", null, item.options[i]))));
       read = () => {
         const chosen = inputs.filter((input) => input.checked).map((input) => input.value);
         return item.type === "checkbox" ? chosen : chosen[0] || "";
@@ -64,10 +69,14 @@ function render(form) {
       control = input;
       read = () => input.value.trim();
     }
-    const number = el("span", { class: "number" });
-    const card = el("fieldset", { class: "card" }, el("legend", { class: "trap" }, item.label),
-      el("div", { class: "question" }, number, item.label,
-        item.required ? el("span", { class: "required", title: "Required" }, "*") : el("span", { class: "optional" }, " (optional)")),
+    // The first line is the question; further lines (a customer's details, for example) read as a quieter block below it.
+    const [first, ...rest] = item.label.split("\n");
+    const details = rest.join("\n").trim();
+    const number = el("span", { class: "number", "aria-hidden": "true" });
+    const card = el("fieldset", { class: "card field", "aria-label": first },
+      el("div", { class: "title" }, number, el("div", { class: "question" }, first,
+        item.required ? el("span", { class: "required", title: "Required" }, "*") : el("span", { class: "optional" }, " (optional)"))),
+      details ? el("div", { class: "details" }, details) : null,
       item.help ? el("div", { class: "help" }, item.help) : null, control, extra, error);
     return { item, card, read, error, number, shown: true };
   });
@@ -83,10 +92,13 @@ function render(form) {
       if (!field.shown) continue;
       const value = field.read();
       given[field.item.id] = [].concat(value).filter(Boolean);
+      const done = given[field.item.id].length > 0;
       field.number.textContent = String(++visible);
-      if (given[field.item.id].length) answered += 1;
+      field.card.classList.toggle("answered", done);
+      if (done) answered += 1;
     }
     bar.value = visible ? answered / visible : 0;
+    tally.textContent = `${answered} of ${visible} answered`;
   }
 
   function changed(event) {
@@ -100,6 +112,8 @@ function render(form) {
 
   const trap = el("input", { type: "text", name: "website", class: "trap", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" });
   const status = el("p", { class: "error", role: "alert" });
+  const tally = el("strong", null, "");
+  const saved = el("span", null, form.preview ? "Preview only" : "Draft stays on this device");
   const send = el("button", { type: "submit", disabled: Boolean(form.preview) }, "Send");
   let token = form.token;
 
@@ -146,8 +160,9 @@ function render(form) {
       }
       try { localStorage.removeItem(key); } catch { /* private window */ }
       bar.value = 1;
-      show(head(form.title), el("section", { class: "card done", role: "status" }, el("div", { class: "tick", "aria-hidden": "true" }, "✓"),
-        el("h2", null, "Sent"), el("p", null, form.success)));
+      show(head(form.title), el("section", { class: "card done", role: "status" }, el("div", { class: "tick", "aria-hidden": "true" }),
+        el("h2", null, "Sent"), el("p", null, form.success),
+        gonePage ? el("a", { class: "back", href: "/" }, "Back to relicstech.site") : null));
       window.scrollTo(0, 0);
     } catch (problem) {
       status.textContent = problem.message === "Failed to fetch" ? "No connection. Please try again." : problem.message;
@@ -157,19 +172,18 @@ function render(form) {
   }
 
   show(...[form.preview ? el("div", { class: "banner" }, "Preview of the saved form. Nothing can be sent from here.") : null,
-    head(form.title, form.description),
+    head(form.title, form.description, "* required"),
     el("form", { novalidate: true, onsubmit: submit, oninput: changed, onchange: changed },
       fields.map((field) => field.card), trap,
-      el("div", { class: "send" }, status, send,
-        el("p", { class: "note" }, "Your answers go to the Relics staff team. Do not include passwords or other sensitive data.")))].filter(Boolean));
+      el("p", { class: "note" }, "Your answers go to the Relics staff team. Do not include passwords or other sensitive data."),
+      el("div", { class: "send" }, status, el("div", { class: "tally" }, tally, saved), send))].filter(Boolean));
   app.querySelector("form").classList.add("fields");
   update();
 }
 
 // A switched-off form answers 404. A page on a static website then moves on to that site's own "not found" page.
-const missing = document.body.dataset.missing;
 fetch(source, { cache: "no-store" }).then((response) => {
-  if (response.status === 404 && missing) return location.replace(missing);
+  if (response.status === 404 && gonePage) return location.replace(gonePage);
   if (!response.ok) throw new Error();
   return response.json().then((data) => data.list ? overview(data) : render(data));
 }).catch(() => show(el("p", { class: "wait" }, "This form is not available.")));
