@@ -166,6 +166,10 @@ function render(form) {
   update();
 }
 
-fetch(source).then((response) => response.ok ? response.json() : Promise.reject(new Error()))
-  .then((data) => data.list ? overview(data) : render(data))
-  .catch(() => show(el("p", { class: "wait" }, "This form is not available.")));
+// A switched-off form answers 404. A page on a static website then moves on to that site's own "not found" page.
+const missing = document.body.dataset.missing;
+fetch(source, { cache: "no-store" }).then((response) => {
+  if (response.status === 404 && missing) return location.replace(missing);
+  if (!response.ok) throw new Error();
+  return response.json().then((data) => data.list ? overview(data) : render(data));
+}).catch(() => show(el("p", { class: "wait" }, "This form is not available.")));
