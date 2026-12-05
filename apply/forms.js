@@ -35,6 +35,19 @@ function overview(data) {
       el("i", { class: "arrow", "aria-hidden": "true" }, "→"))));
 }
 
+// What happens with the answers, in the words of the page it stands on. Keep it true when the data path changes.
+function privacy(subject) {
+  return el("section", { class: "card privacy" },
+    el("h2", null, `What happens with your ${subject}`),
+    el("ul", null, [
+      `When you press Send, your answers go to our server and are posted in a staff channel on the Relics Discord server. The staff team can read them to review your ${subject}.`,
+      "Our server saves a copy, which staff can also read in our team dashboard. It is not deleted automatically. If you want it removed, ask the staff team.",
+      "To stop repeated submissions and keep the service secure, our server processes technical data such as your IP address, including in server logs. The page is hosted on GitHub Pages; Discord processes everything posted on the server.",
+      "This page sets no cookies and uses no tracking. Until you send, your draft is stored only in this browser.",
+      "Do not include passwords or other sensitive personal data.",
+    ].map((line) => el("li", null, line))));
+}
+
 function render(form) {
   document.title = form.title;
   const key = "relics-form:" + location.pathname;
@@ -175,7 +188,7 @@ function render(form) {
     head(form.title, form.description, "* required"),
     el("form", { novalidate: true, onsubmit: submit, oninput: changed, onchange: changed },
       fields.map((field) => field.card), trap,
-      el("p", { class: "note" }, "Your answers go to the Relics staff team. Do not include passwords or other sensitive data."),
+      privacy(/\/appeal\b/.test(source) ? "appeal" : "application"),
       el("div", { class: "send" }, status, el("div", { class: "tally" }, tally, saved), send))].filter(Boolean));
   app.querySelector("form").classList.add("fields");
   update();

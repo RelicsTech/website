@@ -84,7 +84,10 @@ button { font: inherit; font-weight: 700; cursor: pointer; border: 0; border-rad
 button:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
 button:disabled { opacity: .55; cursor: default; box-shadow: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.note { color: var(--muted); font-size: 13px; text-align: center; margin: 4px 0; }
+.privacy { color: var(--muted); font-size: 13px; line-height: 1.55; }
+.privacy h2 { font-size: 15px; color: inherit; margin: 0 0 8px; }
+.privacy ul { margin: 0; padding-left: 18px; }
+.privacy li + li { margin-top: 6px; }
 .banner { padding: 10px 14px; border-radius: 12px; background: var(--soft); border: 1px solid var(--accent); text-align: center; }
 .done { text-align: center; padding: 44px 24px; justify-items: center; animation: rise .35s ease both; }
 .done .tick { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--success); animation: pop .45s cubic-bezier(.2, 1.4, .4, 1) both; }
