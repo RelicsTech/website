@@ -35,17 +35,43 @@ function overview(data) {
       el("i", { class: "arrow", "aria-hidden": "true" }, "→"))));
 }
 
-// What happens with the answers, in the words of the page it stands on. Keep it true when the data path changes.
-function privacy(subject) {
+// What happens with the answers (privacy notice, built for GDPR Art. 13). Who runs the form, the contact and the
+// keeping time come from the form's settings. Keep the text true when the data path changes.
+function privacy(form, subject) {
+  const days = form.keep_days;
+  const who = form.operator || "The team that runs this community";
+  const contact = form.contact || "the staff team through their Discord server";
+  const list = (lines) => el("ul", null, lines.map((line) => el("li", null, line)));
+  const part = (title, ...lines) => [el("h3", null, title), list(lines)];
   return el("section", { class: "card privacy" },
-    el("h2", null, `What happens with your ${subject}`),
-    el("ul", null, [
-      `When you press Send, your answers go to our server and are posted in a staff channel on the Relics Discord server. The staff team can read them to review your ${subject}.`,
-      "Our server saves a copy, which staff can also read in our team dashboard. It is not deleted automatically. If you want it removed, ask the staff team.",
-      "To stop repeated submissions and keep the service secure, our server processes technical data such as your IP address, including in server logs. The page is hosted on GitHub Pages; Discord processes everything posted on the server.",
-      "This page sets no cookies and uses no tracking. Until you send, your draft is stored only in this browser.",
-      "Do not include passwords or other sensitive personal data.",
-    ].map((line) => el("li", null, line))));
+    el("h2", null, "Privacy"),
+    list([
+      `Your answers are posted in a staff channel on Discord and stored on the team's server, so your ${subject} can be reviewed.`,
+      `They are deleted automatically about ${days} days after you send them.`,
+      "This page sets no cookies and uses no tracking. Do not include passwords or other sensitive personal data.",
+    ]),
+    el("details", null, el("summary", null, "Full privacy notice"),
+      part("Who is responsible", `${who}.`, `Contact for privacy questions and requests: ${contact}.`),
+      part("What is processed",
+        "Your answers, including your Discord username and user ID where asked, and the time you send them.",
+        "Technical data such as your IP address, which servers log for security. To limit repeated submissions, a scrambled form of your IP address and Discord ID is kept for about two days."),
+      part("Why, and on what legal basis",
+        subject === "appeal"
+          ? "To review your appeal and decide on it, based on the legitimate interest in moderating the community fairly (Art. 6(1)(f) GDPR)."
+          : "To review your application and decide on it, as a step you ask for before possibly joining the team (Art. 6(1)(b) GDPR).",
+        "To protect the form against abuse, based on the legitimate interest in a secure service (Art. 6(1)(f) GDPR)."),
+      part("Who receives it",
+        "Authorised staff of this community.",
+        "Discord, which hosts the staff channel, and the providers that host this page and the team's server. They may process data outside your country, including in the United States; see their privacy policies."),
+      part("How long it is kept",
+        `Your answers, the Discord posts and discussion threads about them and the recorded decision are deleted automatically about ${days} days after sending. Backup copies and security logs are kept for a limited time after that.`,
+        "Until you send, your draft is stored only in this browser."),
+      part("Your rights",
+        "You can ask for access to your data, correction, deletion, restriction of processing or a copy of it, and you can object to processing. Use the contact above.",
+        "You can also complain to the data protection authority where you live."),
+      part("Good to know",
+        `Sending is voluntary, but without the required answers your ${subject} cannot be reviewed. People make the decision; there is no automated decision-making.`,
+        "You must meet Discord's minimum age. If the law where you live requires a parent's permission at your age, get it before sending.")));
 }
 
 function render(form) {
@@ -188,7 +214,7 @@ function render(form) {
     head(form.title, form.description, "* required"),
     el("form", { novalidate: true, onsubmit: submit, oninput: changed, onchange: changed },
       fields.map((field) => field.card), trap,
-      privacy(/\/appeal\b/.test(source) ? "appeal" : "application"),
+      privacy(form, /\/appeal\b/.test(source) ? "appeal" : "application"),
       el("div", { class: "send" }, status, el("div", { class: "tally" }, tally, saved), send))].filter(Boolean));
   app.querySelector("form").classList.add("fields");
   update();
