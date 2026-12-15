@@ -688,16 +688,12 @@ h1,h2,h3{overflow:visible}
 .still .artsvg [stroke="url(#ringG)"]{stroke:#5e8fbf}
 .still .hero>div:first-child{background:#0b0d10!important}
 .still .sub{background:none!important;color:var(--subc)!important;-webkit-text-fill-color:currentColor}
-.still .jind{transition:none!important}
-.still .side .jl a,.still .side a{transition:color .15s linear!important}
-.still .side .jl a.on{scale:1!important}
 .still .gind,.still .gind *{animation:none!important;transition:none!important}
 .still .gind{display:block;opacity:0;transform:none;filter:none!important}
 .still .gind.live{opacity:1}
 .still .gind .gbg,.still .gind .gico{opacity:1}
 .still .gind .gring{stroke-dashoffset:0}
 .still .gind .gspin{opacity:0}
-.still .btn{transition:none}
 .still #pal.open,.still #pal.closing,.still #pal .pbox,.still #pal.closing .pbox,.still .pi{animation:none!important}
 .still .phl{transition:none!important}
 html:has(.root.still)::view-transition-old(root),html:has(.root.still)::view-transition-new(root),html:has(.root.still)::view-transition-group(rail){animation:none!important}
