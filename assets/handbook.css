@@ -698,3 +698,8 @@ h1,h2,h3{overflow:visible}
 .still .phl{transition:none!important}
 html:has(.root.still)::view-transition-old(root),html:has(.root.still)::view-transition-new(root),html:has(.root.still)::view-transition-group(rail){animation:none!important}
 html:has(.root.still){scroll-behavior:auto}
+/* Still mode: cards that are links still answer the pointer, a plain lift (no tilt, no light); plain cards stay put */
+.root.still a.card,.root.still .grid>a.card{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .25s ease!important}
+@media (hover:hover) and (pointer:fine){.root.still a.card:hover,.root.still .grid>a.card:hover{transform:translateY(-4px)!important;box-shadow:0 14px 32px rgba(0,0,0,.28)}}
+.root.still a.card:active,.root.still .grid>a.card:active{transform:translateY(-1px)!important;scale:.99!important}
+@media (prefers-reduced-motion:reduce){.root.still a.card,.root.still .grid>a.card{transition:none!important}}
