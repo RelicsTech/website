@@ -64,7 +64,8 @@
   var scrolling = false, scrollTimer = 0;
   function markScrolling() { scrolling = true; clearTimeout(scrollTimer); scrollTimer = setTimeout(function () { scrolling = false; }, 140); }
   window.addEventListener('scroll', markScrolling, { passive: true });
-  if (fine && !reduce) {
+  var still = !!document.querySelector('.root.still');
+  if (fine && !reduce && !still) {
     var raf = 0, ptr = null, vig = null;
     document.addEventListener('DOMContentLoaded', function () {
       var r = root();
@@ -118,7 +119,7 @@
 
   /* ---- Cards in grids rise in one by one when they come into view (once, no overshoot) ---- */
   document.addEventListener('DOMContentLoaded', function () {
-    if (noMotion || !('IntersectionObserver' in window) || !document.documentElement.animate) return;
+    if (noMotion || document.querySelector('.root.still') || !('IntersectionObserver' in window) || !document.documentElement.animate) return;
     var cards = Array.prototype.slice.call(document.querySelectorAll(':is(.rv,.grid) > :is(.card,.dkc):not(.rv):not(.hero):not(.cta), .grid > a'));
     if (!cards.length) return;
     var pending = [], timer = 0;
@@ -224,7 +225,7 @@
   var noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function enter() {
     var de = document.documentElement;
-    if (noMotion || !de.animate || de.classList.contains('calm')) { de.classList.remove('pre'); return; }
+    if (noMotion || !de.animate || de.classList.contains('calm') || document.querySelector('.root.still')) { de.classList.remove('pre'); return; }
     var EASE = 'cubic-bezier(.16,1,.3,1)';
     function a(sel, from, dur, delay, each) {
       Array.prototype.forEach.call(document.querySelectorAll(sel), function (el, i) {
@@ -256,7 +257,7 @@
   document.addEventListener('DOMContentLoaded', enter);
   /* browsers without cross-page view transitions: slide the content out before leaving */
   document.addEventListener('click', function (e) {
-    if (hasVT || noMotion || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (hasVT || noMotion || document.querySelector('.root.still') || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || a.target || a.hasAttribute('download')) return;
     var u; try { u = new URL(a.href); } catch (x) { return; }
@@ -338,7 +339,7 @@
     to: function (t, o) { window.scrollTo({ top: targetY(t, o && o.center), behavior: reduce ? 'auto' : 'smooth' }); },
     top: function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }
   };
-  if (reduce || window.matchMedia('(pointer:coarse)').matches) return;
+  if (reduce || document.querySelector('.root.still') || window.matchMedia('(pointer:coarse)').matches) return;
   var cur = window.scrollY, target = cur, running = false, anim = false;
   function maxY() { return document.documentElement.scrollHeight - innerHeight; }
   function clamp(v) { return Math.max(0, Math.min(maxY(), v)); }

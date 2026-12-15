@@ -674,3 +674,31 @@ h1,h2,h3{overflow:visible}
 :is(.th-dark:not([data-th=light]),.root[data-th=dark]).bg-dots .main{background-image:none}
 @media (prefers-color-scheme:dark){.th-auto:not([data-th=light]).bg-dots .main{background-image:none}}
 
+
+/* Still mode (specialist and moderation handbooks): no pointer light, no scroll or load-in motion, flat colours, plain hovers */
+.still .card::before,.still .card::after,.still .dkc::before,.still .dkc::after{display:none!important}
+.still .card,.still .dkc,.still .grid>a{transition:none!important;transform:none!important;scale:none!important;top:0!important}
+.still .card:hover,.still .grid>.card:hover,.still .grid>.dkc:hover,.still .grid>a:hover{transform:none!important;box-shadow:var(--sh)}
+.still .rv,.still .dr,.still .fl,.still .sub,.still .htext,.still .artsvg,.still .artsvg *,.still #top .hero,.still .sec::before,.still .ic{animation:none!important;translate:none!important}
+.still .artsvg{transform:none!important;filter:none!important}
+.still .artsvg [filter],.still .artsvg [fill="url(#scrG)"],.still .artsvg [fill="url(#floorG)"]{display:none}
+.still .artsvg [fill="url(#bodyG)"]{fill:#c7c7cc}
+.still .artsvg [fill="url(#neckG)"]{fill:#8e8e93}
+.still .artsvg [fill="url(#gearG)"]{fill:#2997ff}
+.still .artsvg [stroke="url(#ringG)"]{stroke:#5e8fbf}
+.still .hero>div:first-child{background:#0b0d10!important}
+.still .sub{background:none!important;color:var(--subc)!important;-webkit-text-fill-color:currentColor}
+.still .jind{transition:none!important}
+.still .side .jl a,.still .side a{transition:color .15s linear!important}
+.still .side .jl a.on{scale:1!important}
+.still .gind,.still .gind *{animation:none!important;transition:none!important}
+.still .gind{display:block;opacity:0;transform:none;filter:none!important}
+.still .gind.live{opacity:1}
+.still .gind .gbg,.still .gind .gico{opacity:1}
+.still .gind .gring{stroke-dashoffset:0}
+.still .gind .gspin{opacity:0}
+.still .btn{transition:none}
+.still #pal.open,.still #pal.closing,.still #pal .pbox,.still #pal.closing .pbox,.still .pi{animation:none!important}
+.still .phl{transition:none!important}
+html:has(.root.still)::view-transition-old(root),html:has(.root.still)::view-transition-new(root),html:has(.root.still)::view-transition-group(rail){animation:none!important}
+html:has(.root.still){scroll-behavior:auto}
