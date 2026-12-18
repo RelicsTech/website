@@ -8,7 +8,7 @@ Static site for [relicstech.site](https://relicstech.site), served by GitHub Pag
 | `handbook/` | Public handbooks: hub, `specialist/` and `moderation/` (`noindex`, not in the sitemap) |
 | `guides/` | Short public PC help guides (hub + 8 guides, HowTo structured data), listed in the sitemap |
 | `assets/og/` | One 1200x630 share image per page (referenced by og:image/twitter:image) |
-| `onemoreshift/` | One-page site for the game One More Shift (own styles, fonts and ~120 MB of video under `onemoreshift/assets/`, 1080p trailer 47 MB). Built from the game repo's `Website-Kit`; for a new build replace version, size, SHA-256 and VirusTotal link in `onemoreshift/index.html` |
+| `onemoreshift/` | Forwarding page only: the One More Shift site lives in `weewooo/onemoreshift` (onemoreshift.relicstech.site) |
 | `apply/` | Staff application and ban appeal forms (`staff/`, `appeal/`; `noindex`, not linked). Questions, on/off and submissions come from the dashboard server; `forms.js`/`forms.css` are copies from the bot-dashboard repository |
 | `dashboard/` | Staff dashboard placeholder, the only page behind login |
 | `login/` | Staff login page (Discord) |
