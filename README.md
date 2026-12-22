@@ -10,8 +10,8 @@ Static site for [relicstech.site](https://relicstech.site), served by GitHub Pag
 | `assets/og/` | One 1200x630 share image per page (referenced by og:image/twitter:image) |
 | `onemoreshift/` | Forwarding page only: the One More Shift site lives in `weewooo/onemoreshift` (onemoreshift.relicstech.site) |
 | `apply/` | Staff application and ban appeal forms (`staff/`, `appeal/`; `noindex`, not linked). Questions, on/off and submissions come from the dashboard server; `forms.js`/`forms.css` are copies from the bot-dashboard repository |
-| `dashboard/` | Staff dashboard placeholder, the only page behind login |
-| `login/` | Staff login page (Discord) |
+| `dashboard/` | Forwards to the staff dashboard at https://dashboard.relicstech.site |
+| `login/` | Staff login page with a button to the dashboard (sign-in happens there) |
 | `assets/main.css`, `site.js` | Landing page styling; theme toggle, pointer effects, smooth scrolling (all pages) |
 | `assets/handbook.css`, `handbook.js` | Handbook styling; search palette (Ctrl K or /), table filters, copy-on-click, phone cards for tables |
 | `login/`, `dashboard/`, `404.html` | Same shell as the handbooks (`handbook.css`), rail, theme button, gear, footer |
@@ -19,6 +19,8 @@ Static site for [relicstech.site](https://relicstech.site), served by GitHub Pag
 | `assets/auth.js` | Login guard (frontend only) |
 
 ## Dashboard login: frontend only for now
+
+The real dashboard lives at https://dashboard.relicstech.site with its own sign-in; `/login/` and `/dashboard/` only lead there. The guard below is unused.
 
 `assets/auth.js` ships with `enabled: false`, so the dashboard is open and the login button only explains that the backend is missing. When a backend exists, set `window.RELICS_AUTH = { enabled: true }` (or change the default in `auth.js`). It expects, on the same origin:
 

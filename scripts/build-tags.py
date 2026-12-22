@@ -6,6 +6,7 @@ import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+TAGS_V = "2026120301"      # raise when assets/tags.css changes
 ORIGIN = "https://relicstech.site"
 ENTRIES = json.loads((ROOT / "tags/data.json").read_text())
 escape = html.escape
@@ -153,7 +154,7 @@ def shell(title, description, path, body, current=None):
 <meta property="og:type" content="{'article' if current else 'website'}"><meta property="og:site_name" content="Relics"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}"><meta property="og:image" content="{ORIGIN}/assets/og/guides.png">
 <meta name="twitter:card" content="summary_large_image"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{t}"><meta property="og:locale" content="en_US"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{ORIGIN}/assets/og/guides.png">
 <link rel="icon" href="/assets/logo.webp"><link rel="preload" href="/assets/fonts/HankenGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/handbook.css?v={V}"><link rel="stylesheet" href="/assets/tags.css?v={V}">
+<link rel="stylesheet" href="/assets/handbook.css?v={V}"><link rel="stylesheet" href="/assets/tags.css?v={TAGS_V}">
 <script src="/assets/site.js?v={V}" defer></script>
 <script type="application/ld+json">{json.dumps(schema).replace('<', chr(92)+'u003c')}</script></head>
 <body>
@@ -290,7 +291,7 @@ for g, f in [(None, ROOT/'guides/index.html'), *[(g, ROOT/'guides'/g/'index.html
     page = re.sub(r'<script>window\.RELICS_SEARCH_LABEL=.*?</script>', '', page, flags=re.S)
     page = re.sub(r'<script src="/assets/guides-index\.js[^"]*"></script>', '', page)
     page = re.sub(r'<link rel="stylesheet" href="/assets/tags\.css[^"]*">', '', page)
-    page = re.sub(r'(<link rel="stylesheet" href="/assets/handbook\.css[^"]*">)', r'\1<link rel="stylesheet" href="/assets/tags.css?v='+V+'">', page, count=1)
+    page = re.sub(r'(<link rel="stylesheet" href="/assets/handbook\.css[^"]*">)', r'\1<link rel="stylesheet" href="/assets/tags.css?v='+TAGS_V+'">', page, count=1)
     page = re.sub(r'<script>try\{var r=new URL\(document\.referrer\).*?</script>', '', page)
     page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">'+CALM, 1)
     page = page.replace('<script src="/assets/handbook.js', SEARCH_JS+'<script src="/assets/handbook.js', 1)
