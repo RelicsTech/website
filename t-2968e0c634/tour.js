@@ -17,7 +17,7 @@ const react = (...list) => `<div class="re">${list.map(([name, n]) => `<span>${e
 // attr: data-a / data-b = second in which the message appears / disappears during the flight
 const msg = (who, body, { attr = '', used = '', only = false } = {}) => `<div class="msg${only ? ' only' : ''}" ${attr}>
   ${used ? `<small class="used">${used}</small>` : ''}${avatar(who)}
-  <div><span class="who ${PEOPLE[who][1] || ''}">${who}</span>${who === BOT || who === 'Tickety' ? '<span class="tag">Bot</span>' : ''}<small>4:12 PM</small>${body}</div></div>`;
+  <div><span class="who ${PEOPLE[who][1] || ''}">${who}</span>${who === BOT || who === 'Tickety' ? '<span class="tag">APP</span>' : ''}<small>4:12 PM</small>${body}</div></div>`;
 const at = name => `<span class="at">@${name}</span>`;
 const embed = (title, body) => `<div class="embed"><h4>${title}</h4>${body}</div>`;
 const invite = `<div class="invite"><img src="av/relics.webp" alt=""><span><strong>Relics Tech Support</strong>More than 600 members</span><a class="btn" href="${INVITE}" rel="noopener">Join</a></div>`;
@@ -57,13 +57,13 @@ const posted = '✅ Your questionnaire is posted! The team is notified as soon a
 const fill = (staff, who) => `Please fill out the following. ${staff} will be notified as soon as you answer: ${at(who)}`;
 const runButton = '<div class="btns"><button type="button" class="pri" data-run="/getstarted">Run /getstarted</button></div>';
 const runNote = msg(BOT, `<p>Run the command <b>/getstarted</b> to start the process!</p>${runButton}`);
-const ONLY_YOU = '<small>Only visible to you</small>';
+const ONLY_YOU = '<small>Only you can see this</small>';
 
 /* ---------- channels ---------- */
 const GENERAL = msg('juno', '<p>Is it normal that I open the side panel just to look at it?</p>') + msg('WeeeWooo', `<p>That is most of the hobby, yes ${em('obv')}</p>`)
   + msg('lumi', '<p>What is thermal paste even for?</p>') + msg('Rey', '<p>It fills the tiny gaps between CPU and cooler. A pea-sized drop is enough.</p>') + msg('lumi', `<p>So not the whole tube ${em('why')}</p>`)
   + msg('pixl', '<p>Finally moved my PC off the carpet</p>') + msg('Rey', `<p>Your fans say thank you</p>${react(['alright', 4], ['this', 2])}`)
-  + msg('mika', '<p>Hi, I want to build my first PC. Where do I ask?</p>') + msg('Lili', `<p>Welcome! Head to <span class="at">PC building</span> and run /getstarted there ${em('cool')}</p>`);
+  + msg('mika', '<p>Hi, I want to build my first PC. Where do I ask?</p>') + msg('Lili', `<p>Welcome! Head to <span class="at"># pc-building</span> and run /getstarted there ${em('cool')}</p>`);
 const BOOKS = {   // key in handbooks.json, headline, what it covers; chapters are added when the file arrives and shown as threads
   'handbook-specialist': { key: 'specialist', name: '📘 Specialist Handbook', about: 'Tickets, troubleshooting, PC building and tags. Everything a specialist needs, plus ranks.' },
   'handbook-moderator': { key: 'moderator', name: '🛡️ Moderation Handbook', about: 'The punishment workflow, cases and notes, automod, permissions and escalation.' },
@@ -87,28 +87,27 @@ const ROOMS = {
   ratings: { icon: '⭐', ...locked('What members say about the help they got.') },
 };
 // Your own ticket is a room as well, it only shows up in the list once it exists.
-const TICKET = { name: 'Tech support you', about: 'Your own channel. In the real server only you and the team can see it.', rows: () => ticketRows };
+const TICKET = { name: '🟢tech-support-you', about: 'Your own channel. In the real server only you and the team can see it.', rows: () => ticketRows };
 let ticketRows = '';
-const label = id => id === 'ticket' ? TICKET.name : id.replaceAll('-', ' ').replace(/^pc/, 'PC').replace(/^./, c => c.toUpperCase());
-const title = id => `<i>${id === 'ticket' ? '🟢' : ROOMS[id].icon}</i><span>${label(id)}</span>`;
+const title = id => id === 'ticket' ? TICKET.name : `${ROOMS[id].icon}┊${id}`;
 const parts = html => html.split(/(?=<h3>)/).filter(p => p.trim());   // one chat message per heading
 const thread = (id, i, tag, extra = '') => { const c = BOOKS[id].chapters[i], n = parts(c.html).length; return `<${tag} class="thread"${tag === 'button' ? ` type="button" data-room="${id}" data-thread="${i}"` : ''}><b>${extra}${c.title}</b><span>${c.intro}</span><small>${n} message${n > 1 ? 's' : ''} ›</small></${tag}>`; };
 const bookHead = (id, tag) => { const { name, about, chapters = [] } = BOOKS[id]; return msg('Benoopi', `<div class="md"><h2>${name}</h2><p class="lead">${about}</p>${chapters.length > 1 ? `<div class="threads">${chapters.map((c, i) => thread(id, i, tag)).join('')}</div>` : ''}</div>`); };
 const more = html => `<div class="msg more"><div class="md">${html}</div></div>`;
 const threadList = (id, tag) => BOOKS[id].chapters.map((c, i) => `<${tag} class="ch th"${tag === 'button' ? ` type="button" data-room="${id}" data-thread="${i}"` : ''}>${c.title}</${tag}>`).join('');
-const NOPE = '<div class="foot nope"><span>Only the team can write here.</span></div>';
+const NOPE = '<div class="foot nope"><span>You do not have permission to send messages in this channel.</span></div>';
 
 // Shared by the flight and the usable copy.
-const brandBar = '<b><img src="av/relics.webp" alt="">Relics Tech Support</b>';
+const rail = `<div class="rail"><img src="av/relics.webp" alt="">${[1, 2, 3, 4, 5].map(i => `<img src="av/s${i}.svg" alt="">`).join('')}</div>`;
 const channels = row => Object.keys(ROOMS).map(id => (ROOMS[id].cat ? `<h3 class="cat">${ROOMS[id].cat}</h3>` : '') + row(id)).join('');
-const crew = `<div class="stack" aria-hidden="true">${['Benoopi', 'WeeeWooo', 'Lili', 'Rey', 'otto'].map(n => `<img src="av/${PEOPLE[n][0]}" alt="">`).join('')}</div>`;
+const people = `<div class="people">${[['Founder', 'Benoopi'], ['Head of Staff', 'WeeeWooo'], ['Community Manager', 'Lili'], ['Specialist', 'Rey', 'otto'], ['Member', 'mika', 'juno', 'lumi', 'pixl'], ['Bot', BOT]].map(([role, ...names]) => `<h3 class="cat">${role}</h3>${names.map(n => `<p class="${PEOPLE[n][1] || ''}">${avatar(n)}${n}</p>`).join('')}`).join('')}</div>`;
 
 /* ---------- the flight ---------- */
 const T = 33, LAND = 32.4;
 const ON = { general: '0-5.2 29-30', 'pc-building': '5.2-23.6', 'handbook-specialist': '30-99' };
-const pane = (id, name, a, b, body, { foot, up } = {}) => `<div class="pane" id="${id}" data-a="${a}" ${b ? `data-b="${b}"` : ''}><b class="bar"><svg class="mn" viewBox="0 0 24 24"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg><span class="nm">${name}</span>${crew}</b><div class="log${up ? ' up' : ''}"><div>${body}</div></div>${foot || `<div class="foot"><span>Write a message</span></div>`}</div>`;
-$('#win .app').innerHTML = `<div class="side">${brandBar}<div class="list">
-${channels(id => `<p class="ch" id="c-${id}" ${ON[id] ? `data-on="${ON[id]}"` : ''}>${title(id)}</p>${id === 'handbook-specialist' ? '<div class="ths" data-a="30"></div>' : ''}${id === 'staff-policies' ? '<div data-b="29"><h3 class="cat">🎟 Tickets</h3><p class="ch" id="c-ticket" data-on="23.6-29"><i>🟢</i><span>Tech support juno</span></p></div>' : ''}`)}</div></div>
+const pane = (id, name, a, b, body, { foot, up } = {}) => `<div class="pane" id="${id}" data-a="${a}" ${b ? `data-b="${b}"` : ''}><b class="bar"><svg class="mn" viewBox="0 0 24 24"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg><span class="nm">${name}</span></b><div class="log${up ? ' up' : ''}"><div>${body}</div></div>${foot || `<div class="foot"><span>Message #${name}</span></div>`}</div>`;
+$('#win .app').innerHTML = `${rail}<div class="side"><b>Relics - Tech Support</b><div class="list">
+${channels(id => `<p class="ch" id="c-${id}" ${ON[id] ? `data-on="${ON[id]}"` : ''}>${title(id)}</p>${id === 'handbook-specialist' ? '<div class="ths" data-a="30"></div>' : ''}${id === 'staff-policies' ? '<div data-b="29"><h3 class="cat">🎟 Tickets</h3><p class="ch" id="c-ticket" data-on="23.6-29">🟢tech-support-juno</p></div>' : ''}`)}</div></div>
 ${pane('p-general', title('general'), 0, 0, GENERAL)}
 ${pane('p-build', title('pc-building'), 5.2, 23.6,
   msg('Rey', '<p>Measure your desk before you pick a case. Trust me on this one.</p>') + msg('pixl', `<p>That case from last week arrived, it looks amazing</p>${react(['stonks', 3])}`) + msg('Rey', '<p>Send a picture when the cables are done!</p>')
@@ -117,13 +116,14 @@ ${pane('p-build', title('pc-building'), 5.2, 23.6,
   + msg(BOT, `<p>${fill('Build Staff', 'mika')}</p>${form(HELP['pc-building'].forms[0])}`, { attr: 'id="m-form" data-a="10.8"' })
   + msg('mika', '<p>1. This weekend\n2. 1,200 €, Germany\n3. Gaming at 1440p\n4. Small and quiet, please\n5. No, only the PC\n6. Wi-Fi</p>', { attr: 'id="m-answer" data-a="14.6"' })
   + msg('WeeeWooo', `<p>Hey ${at('mika')}, got it. 1,200 € is a good budget for 1440p.\nI'll put a parts list together for you ${em('alright')}</p>`, { attr: 'id="m-reply" data-a="19.8"' }),
-  { foot: `<div class="foot" id="f-build"><div id="pop" class="menu"><div><img src="av/relictility.webp" alt=""><strong>/getstarted</strong><span>Request assistance from our team.</span></div></div><b id="typed"></b><span id="hint">Write a message</span></div>` })}
-${pane('p-ticket', '<i>🟢</i><span>Tech support juno</span>', 23.6, 29,
+  { foot: `<div class="foot" id="f-build"><div id="pop" class="menu"><div><img src="av/relictility.webp" alt=""><strong>/getstarted</strong><span>Request assistance from our team.</span></div></div><b id="typed"></b><span id="hint">Message #${title('pc-building')}</span></div>` })}
+${pane('p-ticket', '🟢tech-support-juno', 23.6, 29,
   msg('juno', '<p>PC turns on, fans spin, but the screen stays black</p>') + msg('WeeeWooo', '<p>Did you change anything lately?</p>') + msg('juno', `<p>New RAM yesterday ${em('shrug')}</p>`)
   + msg('WeeeWooo', '<p>Take one stick out and put the other in the second slot from the CPU.</p>')
   + msg('juno', `<p>IT BOOTS. Thank you!!</p>${react(['stonks', 2], ['cool', 1])}`, { attr: 'data-a="24.6"' })
   + msg(BOT, embed('Ticket Close Request', `<p>${at('WeeeWooo')} has requested to close this ticket.\nWould you like to <b>confirm</b> or <b>cancel</b> the closure request?\n\n<b>Reason:</b> Solved</p>`) + '<div class="btns"><span id="b-close">🔒 Close</span><span>Cancel</span></div>', { attr: 'id="m-close" data-a="25.6"' }))}
-${pane('p-book', title('handbook-specialist'), 30, 0, bookHead('handbook-specialist', 'span'), { foot: NOPE, up: true })}`;
+${pane('p-book', title('handbook-specialist'), 30, 0, bookHead('handbook-specialist', 'span'), { foot: NOPE, up: true })}
+${people}`;
 $('#card .z').innerHTML = msg(BOT, `<p>${at('Build / Upgrade Team')}</p>${embed('🔨 New PC Build Request', `<p>${at('mika')} is looking for PC build advice.\n\n<b>💬 Answer</b>\n<u>Jump to their answer</u> · <u>Questionnaire</u></p>`)}`);
 
 // Camera stops: second, element to look at, units visible across [wide, tall] screens, tilt x / y / z
@@ -167,7 +167,7 @@ const PHONE = [
 const DRAWER = [[1.5, 5.2], [22, 23.5], [29.2, 30]];
 const drawerAt = t => Math.max(...DRAWER.map(([a, b]) => ease((t - a) / .42) * (1 - ease((t - b - .14) / .42))));
 const CLICKS = [[5.2, '#c-pc-building'], [10.2, '#m-ask .btns span'], [23.5, '#c-ticket'], [28.6, '#b-close'], [30, '#c-handbook-specialist']];
-const CHAPTERS = [[.8, 'Pick a channel', 4.8], [5.6, 'Run one command', 9.4], [10.6, 'Answer the bot', 12.2], [16.2, 'The team gets pinged', 18.4], [22, 'Solved and closed', 27.6]];
+const CHAPTERS = [[.8, 'pick-a-channel', 4.8], [5.6, 'run-one-command', 9.4], [10.6, 'answer-the-bot', 12.2], [16.2, 'the-team-gets-pinged', 18.4], [22, 'solved-and-closed', 27.6]];
 
 const stage = $('#stage'), sway = $('#sway'), world = $('#world'), win = $('#win'), card = $('#card'), tour = $('#tour'), live = $('#live');
 const hero = $('#hero'), head = $('header'), brand = $$('header > :not(.btn)'), bar = $('#bar'), caption = $('#caption'), play = $('#play');
@@ -207,7 +207,7 @@ function measure() {
   phone = vw <= 760 && vh > vw;   // held sideways a phone gets the desktop version
   page.classList.toggle('phone', phone);
   if (!phone) for (const [el, k] of [[app, 'transform'], [status, 'height'], [body, 'borderRadius']]) put(el, k, '');
-  page.classList.toggle('low', low);
+  page.classList.toggle('slim', vw < 1100); page.classList.toggle('low', low);
 }
 function build() {
   measure();
@@ -267,7 +267,7 @@ function camera(t) {
 }
 const cardStyle = t => ({ opacity: (ease((t - 16.6) / .8) * (1 - ease((t - 19.5) / .6))).toFixed(3), transform: `translate3d(${cardAt.x}px,${cardAt.y}px,${((40 + 90 * ease((t - 16.6) / 1.2)) * u).toFixed(1)}px)` });
 
-$('#chapters').innerHTML = CHAPTERS.map(c => `<button type="button" aria-label="${c[1]}"><i></i></button>`).join('');
+$('#chapters').innerHTML = CHAPTERS.map(c => `<button type="button" aria-label="${c[1].replaceAll('-', ' ')}"><i></i></button>`).join('');
 const fills = $$('#chapters i');
 function draw(t, flying) {
   if (!film) pose(t, flying);
@@ -310,7 +310,7 @@ function setFilm(on) {
   page.classList.toggle('film', on);
   if (!on) { film.box.remove(); film = null; return; }
   const box = document.createElement('div'); box.id = 'film'; box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = '<video id="loop" src="phone-hero.mp4" poster="phone-hero.webp" autoplay loop muted playsinline></video><video id="movie" src="phone-tour.mp4" muted playsinline preload="auto"></video>';
+  box.innerHTML = '<video id="loop" src="phone-hero.mp4?v=4" poster="phone-hero.webp?v=4" autoplay loop muted playsinline></video><video id="movie" src="phone-tour.mp4?v=4" muted playsinline preload="auto"></video>';
   sway.after(box);
   const loop = $('#loop'), movie = $('#movie'); loop.muted = movie.muted = true;
   film = { box, loop, movie };
@@ -408,11 +408,11 @@ addEventListener('touchmove', e => push(touchY - e.touches[0].clientY > 40), { p
 addEventListener('keydown', e => { if (/^(Arrow|Page|Home|End|Escape)/.test(e.key)) stop(); });
 
 /* ---------- the usable copy ---------- */
-live.innerHTML = `<div class="side">${brandBar}<nav class="list" aria-label="Channels">${channels(id => `<button type="button" class="ch" data-room="${id}">${title(id)}</button>${BOOKS[id] ? `<div class="ths" data-of="${id}" hidden></div>` : ''}${id === 'staff-policies' ? `<div id="mine" hidden><h3 class="cat">🎟 Tickets</h3><button type="button" class="ch" data-room="ticket">${title('ticket')}</button></div>` : ''}`)}</nav>
+live.innerHTML = `${rail}<div class="side"><b>Relics - Tech Support</b><nav class="list" aria-label="Channels">${channels(id => `<button type="button" class="ch" data-room="${id}">${title(id)}</button>${BOOKS[id] ? `<div class="ths" data-of="${id}" hidden></div>` : ''}${id === 'staff-policies' ? `<div id="mine" hidden><h3 class="cat">🎟 Tickets</h3><button type="button" class="ch" data-room="ticket">${TICKET.name}</button></div>` : ''}`)}</nav>
 <p id="note">The handbooks are the real ones. The other chats are made up, and nothing you type here is sent anywhere. No cookies, no tracking. GitHub Pages hosts this site and may log IP addresses (<a href="https://relicstech.site/#privacy">privacy</a>). Not affiliated with Discord.</p></div>
-<div class="pane"><div class="bar"><button id="menu" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg></button><h2 class="nm" id="name"></h2>${crew}
+<div class="pane"><div class="bar"><button id="menu" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg></button><h2 class="nm" id="name"></h2>
 <div class="act"><button class="btn ghost" id="again" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 3.5v5h5"/></svg><span>Replay</span></button><a class="btn" href="${INVITE}" rel="noopener">Join</a></div></div>
-<div class="log" id="log" tabindex="-1"><div id="rows" aria-live="polite"></div></div><div id="foot"></div></div>`;
+<div class="log" id="log" tabindex="-1"><div id="rows" aria-live="polite"></div></div><div id="foot"></div></div>${people}`;
 const log = $('#log'), rows = $('#rows'), foot = $('#foot');
 let room, inThread = false, visit = 0, books;
 const loadBooks = () => books ||= fetch('handbooks.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(file => {
@@ -427,12 +427,12 @@ const COMPOSER = '<form class="foot" autocomplete="off"><div id="cmds" class="me
 // On phones the channel list and the chat are two full screens, only the visible one can be used.
 function drawer(on) {
   live.classList.toggle('open', on);
-  $('.side', live).inert = phone && !on;
+  for (const el of [$('.rail', live), $('.side', live)]) el.inert = phone && !on;
   $('.pane', live).inert = phone && on;
 }
 async function open(id, chapter) {
   room = id; inThread = chapter !== undefined; const mine = ++visit, book = BOOKS[id];
-  $('#name').innerHTML = title(id); drawer(false);
+  $('#name').textContent = title(id); drawer(false);
   log.classList.toggle('up', !!book); foot.innerHTML = book || ROOMS[id]?.closed ? NOPE : COMPOSER;
   const mark = () => {
     for (const b of $$('.ch', live)) { const on = b.dataset.room === id && b.dataset.thread === chapter; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }
@@ -441,8 +441,8 @@ async function open(id, chapter) {
   mark();
   if (!book) {
     const r = id === 'ticket' ? TICKET : ROOMS[id], say = $('#say'); answering = false; seen = false;
-    if (say) say.placeholder = id === 'ticket' ? 'Write in your ticket' : 'Write a message, or type /';
-    rows.innerHTML = `<div class="top"><b>${id === 'welcome' ? 'You made it in' : label(id)}</b><p>${r.about}</p></div>${r.rows()}`;
+    if (say) say.placeholder = id === 'ticket' ? 'Message your ticket' : `Message #${id}, or type /`;
+    rows.innerHTML = `<div class="top"><b>${id === 'welcome' ? 'You made it in' : `Welcome to #${id === 'ticket' ? 'tech-support-you' : id}`}</b><p>${r.about}</p></div>${r.rows()}`;
     log.scrollTop = log.scrollHeight; return;
   }
   if (chapter === undefined) rows.innerHTML = bookHead(id, 'button');
@@ -453,7 +453,7 @@ async function open(id, chapter) {
     const list = book.chapters;
     if (chapter === undefined) { rows.innerHTML = bookHead(id, 'button') + (list.length > 1 ? '' : parts(list[0].html).map(more).join('')); return; }
     const c = list[chapter], next = +chapter + 1;
-    $('#name').innerHTML = `<button type="button" class="crumb" data-room="${id}" aria-label="Back to ${label(id)}">${title(id)}</button><span class="sep">›</span><span>${c.title}</span>`;
+    $('#name').innerHTML = `<button type="button" class="crumb" data-room="${id}" aria-label="Back to ${id}">${title(id)}</button><span class="sep">›</span>${c.title}`;
     rows.innerHTML = msg('Benoopi', `<div class="md"><h2>${c.title}</h2><p class="lead">${c.intro}</p></div>`) + parts(c.html).map(more).join('') + (list[next] ? more(thread(id, next, 'button', 'Next: ')) : '');
     log.focus({ preventScroll: true });
   } catch { if (mine === visit) rows.insertAdjacentHTML('beforeend', msg(BOT, `<p>The handbook could not be loaded.</p><div class="btns"><button type="button" class="pri" data-room="${id}">Try again</button></div>`)); }
@@ -473,12 +473,12 @@ function run(text) {
   $('#cmds').hidden = true; $('#say').value = '';
   const help = HELP[room];
   if (/^\/getstarted\b/i.test(text)) {
-    const used = 'You ran /getstarted';
+    const used = 'you used /getstarted';
     if (help) return bot(`<p>${help.ask}</p>${choices(help.forms, 'button')}${ONLY_YOU}`, { only: true, used });
-    const [a, b, c] = Object.keys(HELP).map(id => `<button type="button" class="at" data-room="${id}">${label(id)}</button>`);
+    const [a, b, c] = Object.keys(HELP).map(id => `<button type="button" class="at" data-room="${id}"># ${id}</button>`);
     return bot(`<p>❌ This command can only be used in ${a}, ${b} or ${c}. Please head there to request assistance.</p>${ONLY_YOU}`, { only: true, used });
   }
-  if (/^\/join\b/i.test(text)) return bot(`<p>Here is your invite:</p>${invite}`, { used: 'You ran /join' });
+  if (/^\/join\b/i.test(text)) return bot(`<p>Here is your invite:</p>${invite}`, { used: 'you used /join' });
   $('p', add(msg('you', '<p></p>'))).textContent = text;
   if (text[0] === '/') return bot('<p>I only know /getstarted and /join here. The real server has many more.</p>');
   if (answering) { answering = false; return bot(`<p>This is the moment ${help.staff} gets pinged. This page is only a copy, so ask in the real server and a specialist will answer:</p>${invite}`); }
