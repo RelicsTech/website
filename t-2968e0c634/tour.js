@@ -8,7 +8,7 @@ const INVITE = 'https://discord.gg/GBMChN9PAj', BOT = 'Relictility';
 
 /* ---------- people and messages ---------- */
 const PEOPLE = {
-  Benoopi: ['benoopi.webp', 'founder'], WeeeWooo: ['weeewooo.webp', 'staff'], Rey: ['rey.svg', 'pro'], otto: ['otto.svg', 'pro'],
+  Benoopi: ['benoopi.webp', 'founder'], WeeeWooo: ['weeewooo.webp', 'staff'], Lili: ['lili.webp', 'cm'], Rey: ['rey.svg', 'pro'], otto: ['otto.svg', 'pro'],
   mika: ['mika.svg'], juno: ['juno.svg'], lumi: ['lumi.svg'], pixl: ['pixl.svg'], you: ['you.svg'], [BOT]: ['relictility.webp'],
 };
 const avatar = who => `<img class="av" src="av/${PEOPLE[who][0]}" alt="">`;
@@ -37,7 +37,7 @@ const ONLY_YOU = '<small>Only you can see this</small>';
 const GENERAL = msg('juno', '<p>Is it normal that I open the side panel just to look at it?</p>') + msg('WeeeWooo', `<p>That is most of the hobby, yes ${em('obv')}</p>`)
   + msg('lumi', '<p>What is thermal paste even for?</p>') + msg('Rey', '<p>It fills the tiny gaps between CPU and cooler. A pea-sized drop is enough.</p>') + msg('lumi', `<p>So not the whole tube ${em('why')}</p>`)
   + msg('pixl', '<p>Finally moved my PC off the carpet</p>') + msg('Rey', `<p>Your fans say thank you</p>${react(['alright', 4], ['this', 2])}`)
-  + msg('mika', '<p>Hi, I want to build my first PC. Where do I ask?</p>') + msg('WeeeWooo', `<p>Welcome! Head to <span class="at"># pc-building</span> and run /getstarted there ${em('cool')}</p>`);
+  + msg('mika', '<p>Hi, I want to build my first PC. Where do I ask?</p>') + msg('Lili', `<p>Welcome! Head to <span class="at"># pc-building</span> and run /getstarted there ${em('cool')}</p>`);
 const BOOKS = {   // key in handbooks.json, headline, what it covers, sections (filled in from the file where empty)
   'handbook-specialist': ['specialist', '📘 Specialist Handbook', 'Tickets, troubleshooting, PC building and tags. Everything a specialist needs, plus ranks.', ['Getting Started', 'Tickets', 'Troubleshooting', 'PC Building', 'Commands', 'Ranks and Permissions', 'Rules and Judgement', 'Resources']],
   'handbook-moderator': ['moderator', '🛡️ Moderation Handbook', 'The punishment workflow, cases and notes, automod, permissions and escalation.', []],
@@ -46,7 +46,7 @@ const BOOKS = {   // key in handbooks.json, headline, what it covers, sections (
 const locked = about => ({ about, rows: () => msg(BOT, `<p>This one only exists in the real server:</p>${invite}`) });
 const ROOMS = {
   welcome: { icon: '👋', about: 'This is a small copy of our server. Pick a channel, or read the handbooks.', rows: () => msg(BOT, `<p>The real one is here:</p>${invite}`) },
-  announcements: { icon: '📢', ...locked('News about the server.') },
+  announcements: { icon: '📢', about: 'News about the server.', rows: () => msg('Lili', `<p>The real announcements are in the server. See you there!</p>${invite}`) },
   rules: { icon: '📜', ...locked('Read these first.') },
   'handbook-specialist': { icon: '📘', cat: 'Handbooks' },
   'handbook-moderator': { icon: '🛡️' },
@@ -68,7 +68,7 @@ const NOPE = '<div class="foot nope"><span>You do not have permission to send me
 // Shared by the flight and the usable copy.
 const rail = `<div class="rail"><img src="logo.png" alt="">${[1, 2, 3, 4, 5].map(i => `<img src="av/s${i}.svg" alt="">`).join('')}</div>`;
 const channels = row => Object.keys(ROOMS).map(id => (ROOMS[id].cat ? `<h3 class="cat">${ROOMS[id].cat}</h3>` : '') + row(id)).join('');
-const people = `<div class="people">${[['Founder', 'Benoopi'], ['Head of Staff', 'WeeeWooo'], ['Specialist', 'Rey', 'otto'], ['Member', 'mika', 'juno', 'lumi', 'pixl'], ['Bot', BOT]].map(([role, ...names]) => `<h3 class="cat">${role}</h3>${names.map(n => `<p class="${PEOPLE[n][1] || ''}">${avatar(n)}${n}</p>`).join('')}`).join('')}</div>`;
+const people = `<div class="people">${[['Founder', 'Benoopi'], ['Head of Staff', 'WeeeWooo'], ['Community Manager', 'Lili'], ['Specialist', 'Rey', 'otto'], ['Member', 'mika', 'juno', 'lumi', 'pixl'], ['Bot', BOT]].map(([role, ...names]) => `<h3 class="cat">${role}</h3>${names.map(n => `<p class="${PEOPLE[n][1] || ''}">${avatar(n)}${n}</p>`).join('')}`).join('')}</div>`;
 
 /* ---------- the flight ---------- */
 const T = 33, LAND = 32.4;
@@ -221,7 +221,7 @@ function draw(t, flying) {
 
 /* ---------- time: scrolling moves it; the play button hands the camera to the graphics chip ---------- */
 let t = 0, last = 0, dirty = true, inside = false, stale = false, flight = null, idle = null;
-const span = () => Math.max(1, page.scrollHeight - innerHeight), target = () => clamp(scrollY / span()) * T;
+const span = () => T * K, target = () => clamp(scrollY / span()) * T;
 const still = v => CHAPTERS.reduce((r, c) => v >= c[0] ? c[2] : r, v > 29.2 ? T : 0);
 const icon = on => { play.setAttribute('aria-label', on ? 'Pause the tour' : 'Play the tour'); $('path', play).setAttribute('d', on ? 'M6 4.5h4.2v15H6zm7.8 0H18v15h-4.2z' : 'M7 4.5v15l12-7.5z'); };
 const flightTime = () => Math.min(LAND, flight.from + (flight.cam.currentTime || 0) / 1000);
