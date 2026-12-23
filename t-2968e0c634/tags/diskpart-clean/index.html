@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
+<title>Clean a Disk with DiskPart | Relics</title><meta name="description" content="Check and clean a selected disk with DiskPart, understand the data-loss consequences, and optionally prepare a new data partition.">
+<link rel="icon" href="/t-2968e0c634/a/icon.png"><link rel="preload" href="/t-2968e0c634/a/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/t-2968e0c634/a/style.css?v=1"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><a class="brand" href="/t-2968e0c634/"><img src="/t-2968e0c634/a/icon.png" alt="" width="34" height="34">Relics</a>
+<nav class="links" aria-label="Main"><a href="/t-2968e0c634/#support">Tech support</a><a href="/t-2968e0c634/#build">PC building</a><a href="/t-2968e0c634/guides/">Guides</a><a href="/t-2968e0c634/tags/" aria-current="page">Tags</a><a href="/t-2968e0c634/handbook/">Handbooks</a></nav><button class="find" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.500 16.500 21 21"/></svg></button>
+<a class="btn bp" href="https://discord.gg/GBMChN9PAj">Join the Discord</a>
+<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Menu"><a href="/t-2968e0c634/#support">Tech support</a><a href="/t-2968e0c634/#build">PC building</a><a href="/t-2968e0c634/guides/">Guides</a><a href="/t-2968e0c634/tags/" aria-current="page">Tags</a><a href="/t-2968e0c634/handbook/">Handbooks</a></nav></details></div></header>
+<main id="main"><div class="wrap page tag"><nav class="crumbs" aria-label="Breadcrumb"><a href="/t-2968e0c634/tags/">Tags</a> <i>/</i> <span>Clean a Disk with DiskPart</span></nav><p class="kind">Windows &amp; software · <code>clean</code></p>
+<h1>Clean a Disk with DiskPart</h1><p>Check and clean a selected disk with DiskPart, understand the data-loss consequences, and optionally prepare a new data partition.</p>
+<p class="tag-note">Copy the full text, paste it into your Relics Discord help conversation and add your answers where relevant. Links to Discord channels require server membership.</p>
+<section id="version-0" class="card tag-content"><div class="tag-actions"><h2>Discord tag</h2>
+<button class="btn bp" type="button" data-copy="diskpart-clean:0">Copy full text for Discord</button></div>
+<div class="tag-markdown"><h2>Clean a Disk with DiskPart</h2>
+<p><strong>Warning: <code>clean</code> removes all partitions from the selected disk, making its files inaccessible. Back up anything you need before proceeding. Do not use this to troubleshoot a disk that contains files you want to recover.</strong></p>
+<p>Open Command Prompt or Terminal as administrator.</p>
+<p>1. Start DiskPart: <code>diskpart</code></p>
+<p>2. List disks: <code>list disk</code></p>
+<p>3. Select the intended disk: <code>select disk X</code> (replace X with its disk number).</p>
+<p>4. Verify the disk model, size and volumes: <code>detail disk</code>. Stop if you are unsure.</p>
+<p>5. Only when you have confirmed the correct disk and your backup: <code>clean</code></p>
+<p>6. For a GPT setup, optionally run: <code>convert gpt</code></p>
+<p>For a new data partition only (not Windows system installation), optionally run:</p>
+<p><code>create partition primary</code></p>
+<p><code>format quick fs=ntfs</code></p>
+<p><code>assign</code></p>
+<p><code>exit</code></p>
+<p>The <code>assign</code> command selects an available drive letter.</p>
+<p><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/clean">Microsoft: DiskPart clean</a></p>
+<p><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/create-partition-primary">Microsoft: create partition primary</a></p></div>
+<details><summary>Discord Markdown &amp; manual copy</summary><textarea class="tag-raw" rows="10" readonly aria-label="Discord tag Markdown"># Clean a Disk with DiskPart
+**Warning: `clean` removes all partitions from the selected disk, making its files inaccessible. Back up anything you need before proceeding. Do not use this to troubleshoot a disk that contains files you want to recover.**
+
+Open Command Prompt or Terminal as administrator.
+
+1. Start DiskPart: `diskpart`
+2. List disks: `list disk`
+3. Select the intended disk: `select disk X` (replace X with its disk number).
+4. Verify the disk model, size and volumes: `detail disk`. Stop if you are unsure.
+5. Only when you have confirmed the correct disk and your backup: `clean`
+6. For a GPT setup, optionally run: `convert gpt`
+
+For a new data partition only (not Windows system installation), optionally run:
+`create partition primary`
+`format quick fs=ntfs`
+`assign`
+`exit`
+
+The `assign` command selects an available drive letter.
+
+[Microsoft: DiskPart clean](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/clean)
+[Microsoft: create partition primary](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/create-partition-primary)</textarea></details></section><section class="tag-related"><h2>More in Windows &amp; software</h2><a href="/t-2968e0c634/tags/spec-ify-system-report/">Share a Spec-ify System Report</a><a href="/t-2968e0c634/tags/install-windows-usb/">Install Windows from USB</a><a href="/t-2968e0c634/tags/display-driver-uninstaller/">Display Driver Uninstaller (DDU)</a><a href="/t-2968e0c634/tags/diskpart-windows-installer/">Clean a Disk in Windows Setup</a><a href="/t-2968e0c634/tags/bulk-crap-uninstaller/">Bulk Crap Uninstaller (BCU)</a><a href="/t-2968e0c634/tags/usb-log-view/">Track USB Events with USBLogView</a></section>
+<section class="tag-related"><h2>Related PC guides</h2><a href="/t-2968e0c634/guides/ssd-not-showing/">SSD or Drive Not Showing Up: Fix It</a></section>
+<p><a class="btn bp" href="https://discord.gg/GBMChN9PAj">Get free help on Discord</a></p></div><div class="tag-toast" role="status" aria-live="polite"></div></main>
+<footer class="foot"><div class="wrap"><div class="fcols"><p><b>Relics</b><br>Tech Support / PC Building. An independent community.</p>
+<nav aria-label="Footer"><a href="/t-2968e0c634/guides/">PC help guides</a><a href="/t-2968e0c634/tags/">Tags and questionnaires</a><a href="/t-2968e0c634/handbook/">Staff handbooks</a><a href="https://discord.gg/GBMChN9PAj">Discord</a></nav></div>
+<p id="privacy"><strong>Privacy.</strong> This site sets no cookies and uses no tracking or analytics. It is hosted on GitHub Pages, which may log visitor IP addresses on its servers. The pages store nothing. A staff application or ban appeal you send goes to our own server so the team can handle it.</p><p>© 2026 Relics</p></div></footer>
+<script src="/t-2968e0c634/a/search.js?v=1" defer></script><script src="/t-2968e0c634/a/palette.js?v=1" defer></script><script src="/t-2968e0c634/a/tags.js?v=1" defer></script></body></html>
