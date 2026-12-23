@@ -3,64 +3,49 @@
 <head>
 <meta charset="utf-8">
 <title>Relics Tech Support tour</title>
-<meta name="claude:search" content="A website that feels like a chat app. The hero is a camera flight through a rebuilt Discord server for PC help, driven by scrolling or a play button. It lands in a working mini server with channels, a message box and a bot that answers /getstarted. Dark ground, coral disc. Also: product tour, trailer, landing page.">
+<meta name="claude:search" content="A website that feels like a chat app. The hero is a camera flight through a rebuilt Discord server for PC help, driven by scrolling or a play button. The window it lands in is usable: channels, staff handbooks posted as messages, and a bot that answers /getstarted. Dark ground, coral disc. Also: product tour, trailer, landing page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#061622">
 <link rel="icon" href="logo.png">
+<link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tour.css">
 </head>
 <body>
-<main>
-  <section id="tour" aria-label="Tour of the Discord server">
-    <div id="stage">
-      <div id="world" aria-hidden="true">
+<main id="tour" aria-label="Tour of the Discord server">
+  <div id="stage">
+    <div id="sway" aria-hidden="true">
+      <div id="world">
         <div id="arc"></div>
         <div id="disc"></div>
-        <div id="win"><div class="z"></div></div>
+        <div id="win"><div class="z app"></div></div>
         <div id="card"><div class="z"></div></div>
-      </div>
-      <header>
-        <img src="logo.png" alt="" width="40" height="40">
-        <b>Relics Tech Support</b>
-        <a class="btn" href="https://discord.gg/GBMChN9PAj" rel="noopener">Join</a>
-      </header>
-      <div id="hero">
-        <h1>PC help from <span>@real people</span></h1>
-        <p>Builds, upgrades and repairs. Ask in our Discord and a specialist answers.</p>
-        <div>
-          <button class="btn" id="watch" type="button">Fly through the server</button>
-          <a class="btn ghost" href="#server">Skip to the channels</a>
-        </div>
-      </div>
-      <div id="bar">
-        <p id="caption"></p>
-        <div>
-          <button id="play" type="button" aria-label="Play the tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
-          <nav id="chapters" aria-label="Tour chapters"></nav>
-        </div>
+        <div id="ring"></div>
+        <svg id="mouse" viewBox="0 0 24 28"><path d="M4 2v20l5.2-4.6 3.3 7.6 3.6-1.6-3.3-7.4H20z"/></svg>
       </div>
     </div>
-  </section>
-
-  <section id="server" aria-label="Try the server">
-    <aside>
+    <header>
+      <img src="logo.png" alt="" width="40" height="40">
       <b>Relics Tech Support</b>
-      <nav id="list" aria-label="Channels"></nav>
-    </aside>
-    <div id="chat">
-      <h2 id="name"></h2>
-      <div id="log" aria-live="polite"></div>
-      <form id="box" autocomplete="off">
-        <div id="cmds" hidden></div>
-        <label for="say" class="sr">Message</label>
-        <input id="say" type="text" maxlength="300" enterkeyhint="send">
-        <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5 21 12 4 19.5 6.5 13H13v-2H6.5z"/></svg></button>
-      </form>
-      <p id="note">This page is a rebuilt view of the server. Its members and messages are made up, and nothing you type here is sent anywhere. Not affiliated with Discord.</p>
+      <a class="btn" href="https://discord.gg/GBMChN9PAj" rel="noopener">Join</a>
+    </header>
+    <div id="hero">
+      <h1>PC help from <span>@real people</span></h1>
+      <p>Builds, upgrades and repairs. Ask in our Discord and a specialist answers.</p>
+      <div>
+        <button class="btn" id="watch" type="button">Fly through the server</button>
+        <button class="btn ghost" id="skip" type="button">Skip to the channels</button>
+      </div>
     </div>
-    <div id="crew" class="people"></div>
-  </section>
+    <div id="bar">
+      <p id="caption"></p>
+      <div>
+        <button id="play" type="button" aria-label="Play the tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+        <nav id="chapters" aria-label="Tour chapters"></nav>
+      </div>
+    </div>
+    <div id="live" class="app" inert></div>
+  </div>
 </main>
 <script src="tour.js"></script>
 </body>
