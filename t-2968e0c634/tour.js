@@ -38,10 +38,10 @@ const GENERAL = msg('juno', '<p>Is it normal that I open the side panel just to 
   + msg('lumi', '<p>What is thermal paste even for?</p>') + msg('Rey', '<p>It fills the tiny gaps between CPU and cooler. A pea-sized drop is enough.</p>') + msg('lumi', `<p>So not the whole tube ${em('why')}</p>`)
   + msg('pixl', '<p>Finally moved my PC off the carpet</p>') + msg('Rey', `<p>Your fans say thank you</p>${react(['alright', 4], ['this', 2])}`)
   + msg('mika', '<p>Hi, I want to build my first PC. Where do I ask?</p>') + msg('Lili', `<p>Welcome! Head to <span class="at"># pc-building</span> and run /getstarted there ${em('cool')}</p>`);
-const BOOKS = {   // key in handbooks.json, headline, what it covers, sections (filled in from the file where empty)
-  'handbook-specialist': ['specialist', '📘 Specialist Handbook', 'Tickets, troubleshooting, PC building and tags. Everything a specialist needs, plus ranks.', ['Getting Started', 'Tickets', 'Troubleshooting', 'PC Building', 'Commands', 'Ranks and Permissions', 'Rules and Judgement', 'Resources']],
-  'handbook-moderator': ['moderator', '🛡️ Moderation Handbook', 'The punishment workflow, cases and notes, automod, permissions and escalation.', []],
-  'staff-policies': ['policies', '📋 Staff Policies', 'The rules every staff member agrees to.', []],
+const BOOKS = {   // key in handbooks.json, headline, what it covers; chapters are added when the file arrives and shown as threads
+  'handbook-specialist': { key: 'specialist', name: '📘 Specialist Handbook', about: 'Tickets, troubleshooting, PC building and tags. Everything a specialist needs, plus ranks.' },
+  'handbook-moderator': { key: 'moderator', name: '🛡️ Moderation Handbook', about: 'The punishment workflow, cases and notes, automod, permissions and escalation.' },
+  'staff-policies': { key: 'policies', name: '📋 Staff Policies', about: 'The rules every staff member agrees to.' },
 };
 const locked = about => ({ about, rows: () => msg(BOT, `<p>This one only exists in the real server:</p>${invite}`) });
 const ROOMS = {
@@ -61,8 +61,11 @@ const ROOMS = {
   'bot-commands': { icon: '⚙️', about: 'Type a slash in the message box to see the commands.', rows: () => msg('lumi', '<p>What can the bot do here?</p>') + msg('otto', `<p>Try /getstarted ${em('cool')}</p>`) },
 };
 const title = id => `${ROOMS[id].icon}┊${id}`;
-const bookHead = (id, tag) => { const [, name, about, toc] = BOOKS[id]; return msg('Benoopi', `<div class="md"><h2>${name}</h2><p class="lead">${about}</p><div class="toc">${toc.map((t, i) => `<${tag}${tag === 'button' ? ` type="button" data-jump="${i}"` : ''}># ${t}</${tag}>`).join('')}</div></div>`); };
-const bookRows = list => list.map(s => msg('Benoopi', `<div class="md"><h2>${s.title}</h2><p class="lead">${s.intro}</p>${s.html}</div>`)).join('');
+const parts = html => html.split(/(?=<h3>)/).filter(p => p.trim());   // one chat message per heading
+const thread = (id, i, tag, extra = '') => { const c = BOOKS[id].chapters[i], n = parts(c.html).length; return `<${tag} class="thread"${tag === 'button' ? ` type="button" data-room="${id}" data-thread="${i}"` : ''}><b>${extra}${c.title}</b><span>${c.intro}</span><small>${n} message${n > 1 ? 's' : ''} ›</small></${tag}>`; };
+const bookHead = (id, tag) => { const { name, about, chapters = [] } = BOOKS[id]; return msg('Benoopi', `<div class="md"><h2>${name}</h2><p class="lead">${about}</p>${chapters.length > 1 ? `<div class="threads">${chapters.map((c, i) => thread(id, i, tag)).join('')}</div>` : ''}</div>`); };
+const more = html => `<div class="msg more"><div class="md">${html}</div></div>`;
+const threadList = (id, tag) => BOOKS[id].chapters.map((c, i) => `<${tag} class="ch th"${tag === 'button' ? ` type="button" data-room="${id}" data-thread="${i}"` : ''}>${c.title}</${tag}>`).join('');
 const NOPE = '<div class="foot nope"><span>You do not have permission to send messages in this channel.</span></div>';
 
 // Shared by the flight and the usable copy.
@@ -75,7 +78,7 @@ const T = 33, LAND = 32.4;
 const ON = { general: '0-5.2 29-30', 'pc-building': '5.2-23.6', 'handbook-specialist': '30-99' };
 const pane = (id, name, a, b, body, { foot, up } = {}) => `<div class="pane" id="${id}" data-a="${a}" ${b ? `data-b="${b}"` : ''}><b class="bar"><span class="nm">${name}</span></b><div class="log${up ? ' up' : ''}"><div>${body}</div></div>${foot || `<div class="foot"><span>Message #${name}</span></div>`}</div>`;
 $('#win .z').innerHTML = `${rail}<div class="side"><b>Relics - Tech Support</b><div class="list">
-${channels(id => `<p class="ch" id="c-${id}" ${ON[id] ? `data-on="${ON[id]}"` : ''}>${title(id)}</p>${id === 'staff-policies' ? '<div data-b="29"><h3 class="cat">🎟 Tickets</h3><p class="ch" id="c-ticket" data-on="23.6-29">🟢tech-support-juno</p></div>' : ''}`)}</div></div>
+${channels(id => `<p class="ch" id="c-${id}" ${ON[id] ? `data-on="${ON[id]}"` : ''}>${title(id)}</p>${id === 'handbook-specialist' ? '<div class="ths" data-a="30"></div>' : ''}${id === 'staff-policies' ? '<div data-b="29"><h3 class="cat">🎟 Tickets</h3><p class="ch" id="c-ticket" data-on="23.6-29">🟢tech-support-juno</p></div>' : ''}`)}</div></div>
 ${pane('p-general', title('general'), 0, 0, GENERAL)}
 ${pane('p-build', title('pc-building'), 5.2, 23.6,
   msg('Rey', '<p>Measure your desk before you pick a case. Trust me on this one.</p>') + msg('pixl', `<p>That case from last week arrived, it looks amazing</p>${react(['stonks', 3])}`) + msg('Rey', '<p>Send a picture when the cables are done!</p>')
@@ -297,33 +300,48 @@ for (const type of ['wheel', 'touchmove']) addEventListener(type, () => stop(), 
 addEventListener('keydown', e => { if (/^(Arrow|Page|Home|End|Escape)/.test(e.key)) stop(); });
 
 /* ---------- the usable copy ---------- */
-live.innerHTML = `${rail}<div class="side"><b>Relics - Tech Support</b><nav class="list" aria-label="Channels">${channels(id => `<button type="button" class="ch" data-room="${id}">${title(id)}</button>`)}</nav>
+live.innerHTML = `${rail}<div class="side"><b>Relics - Tech Support</b><nav class="list" aria-label="Channels">${channels(id => `<button type="button" class="ch" data-room="${id}">${title(id)}</button>${BOOKS[id] ? `<div class="ths" data-of="${id}" hidden></div>` : ''}`)}</nav>
 <p id="note">The handbooks are the real ones. The other chats are made up, and nothing you type here is sent anywhere. Not affiliated with Discord.</p></div>
 <div class="pane"><div class="bar"><button id="menu" type="button" aria-label="Channels" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h2 class="nm" id="name"></h2>
 <div class="act"><button class="btn ghost" id="again" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 3.5v5h5"/></svg><span>Replay</span></button><a class="btn" href="${INVITE}" rel="noopener">Join</a></div></div>
 <div class="log" id="log" tabindex="-1"><div id="rows" aria-live="polite"></div></div><div id="foot"></div></div>${people}`;
 const log = $('#log'), rows = $('#rows'), foot = $('#foot');
 let room, visit = 0, books;
-const loadBooks = () => books ||= fetch('handbooks.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(b => {
-  $('#p-book .log > div').insertAdjacentHTML('beforeend', bookRows(b.specialist.slice(0, 2))); return b;   // enough to fill the window of the flight
+const loadBooks = () => books ||= fetch('handbooks.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(file => {
+  for (const [id, b] of Object.entries(BOOKS)) {
+    b.chapters = file[b.key];
+    if (b.chapters.length > 1) $(`[data-of="${id}"]`, live).innerHTML = threadList(id, 'button');
+  }
+  $('.ths', win).innerHTML = threadList('handbook-specialist', 'p');
+  $('#p-book .log > div').innerHTML = bookHead('handbook-specialist', 'span');
 }).catch(e => { books = null; throw e; });
 const COMPOSER = '<form class="foot" autocomplete="off"><div id="cmds" class="menu" hidden></div><label for="say" class="sr">Message</label><input id="say" type="text" maxlength="300" enterkeyhint="send"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5 21 12 4 19.5 6.5 13H13v-2H6.5z"/></svg></button></form>';
 function drawer(on) { live.classList.toggle('open', on); $('#menu').setAttribute('aria-expanded', on); }
-async function open(id) {
+async function open(id, chapter) {
   room = id; const mine = ++visit, book = BOOKS[id];
-  for (const b of $$('.ch', live)) { const on = b.dataset.room === id; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }
   $('#name').textContent = title(id); drawer(false);
   log.classList.toggle('up', !!book); foot.innerHTML = book ? NOPE : COMPOSER;
+  const mark = () => {
+    for (const b of $$('.ch', live)) { const on = b.dataset.room === id && b.dataset.thread === chapter; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }
+    for (const l of $$('.ths', live)) l.hidden = l.dataset.of !== id;
+  };
+  mark();
   if (!book) {
     const r = ROOMS[id]; $('#say').placeholder = `Message #${id}, or type /`;
     rows.innerHTML = `<div class="top"><b>${id === 'welcome' ? 'You made it in' : `Welcome to #${id}`}</b><p>${r.about}</p></div>${r.rows()}`;
     log.scrollTop = log.scrollHeight; return;
   }
-  rows.innerHTML = bookHead(id, 'button'); log.scrollTop = 0;
+  if (chapter === undefined) rows.innerHTML = bookHead(id, 'button');
+  log.scrollTop = 0;
   try {
-    const list = (await loadBooks())[book[0]]; if (mine !== visit) return;
-    if (!book[3].length && list.length > 1) { book[3] = list.map(s => s.title); rows.innerHTML = bookHead(id, 'button'); }
-    rows.insertAdjacentHTML('beforeend', bookRows(list));
+    await loadBooks(); if (mine !== visit) return;
+    mark();
+    const list = book.chapters;
+    if (chapter === undefined) { rows.innerHTML = bookHead(id, 'button') + (list.length > 1 ? '' : parts(list[0].html).map(more).join('')); return; }
+    const c = list[chapter], next = +chapter + 1;
+    $('#name').innerHTML = `<button type="button" class="crumb" data-room="${id}" aria-label="Back to ${id}"><i>‹</i><span>${title(id)}</span></button><span class="sep">›</span>${c.title}`;
+    rows.innerHTML = msg('Benoopi', `<div class="md"><h2>${c.title}</h2><p class="lead">${c.intro}</p></div>`) + parts(c.html).map(more).join('') + (list[next] ? more(thread(id, next, 'button', 'Next: ')) : '');
+    log.focus({ preventScroll: true });
   } catch { if (mine === visit) rows.insertAdjacentHTML('beforeend', msg(BOT, `<p>The handbook could not be loaded.</p><div class="btns"><button type="button" class="pri" data-room="${id}">Try again</button></div>`)); }
 }
 function add(html) {
@@ -357,8 +375,7 @@ live.addEventListener('click', e => {
   if (opened && e.target.closest('.pane')) { e.preventDefault(); return drawer(false); }
   if (!b) return;
   if (b.id === 'again') return leave();
-  if (b.dataset.room) open(b.dataset.room);
-  if (b.dataset.jump) $$('.msg', rows)[+b.dataset.jump + 1]?.scrollIntoView({ block: 'start' });
+  if (b.dataset.room) open(b.dataset.room, b.dataset.thread);
   if (b.dataset.run) run(b.dataset.run);
   if (b.dataset.kind) { for (const x of $$('button', b.parentNode)) x.disabled = true; bot(`<p>These are the questions. Answer them in the server and the team gets pinged:</p>${form(b.dataset.kind)}${invite}`); }
 });

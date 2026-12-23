@@ -78,6 +78,10 @@ h1 span { padding: 0 .14em .04em; margin-left: -.06em; border-radius: .16em; bac
 .app h3.cat { margin: 11px 8px 3px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--dim); }
 .ch { display: flex; align-items: center; gap: 6px; width: 100%; height: 30px; margin: 0; padding: 0 8px; border: 0; border-radius: 7px; background: none; color: var(--dim); font-size: 15.5px; font-weight: 500; text-align: left; white-space: nowrap; overflow: hidden; }
 .phone .ch { height: 34px; }
+.th { position: relative; height: 28px; padding-left: 34px; font-size: 15px; }
+.app .th::before, .th:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 0; border: solid #4a4a56; }
+.app .th::before { width: 9px; height: 50%; border-width: 0 0 2px 2px; border-radius: 0 0 0 7px; }
+.th:not(:last-child)::after { bottom: 0; border-width: 0 0 0 2px; }
 .ch::before, .bar .nm::before { content: "#"; color: var(--dim); font-size: 1.2em; font-weight: 500; }
 .bar .nm::before { margin-right: 6px; }
 .ch.on { background: #35353e; color: #fff; }
@@ -139,8 +143,13 @@ h1 span { padding: 0 .14em .04em; margin-left: -.06em; border-radius: .16em; bac
 .md b { font-weight: 650; color: #fff; }
 .md a { color: var(--link); }
 .md code { padding: 1px 5px; border-radius: 5px; background: #2c2c35; font: 500 .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #e9eaf0; overflow-wrap: anywhere; }
-.toc { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 4px; }
-.toc > * { display: flex; align-items: center; min-height: 36px; padding: 0 11px; border: 0; border-radius: 7px; background: rgb(88 101 242 / .26); color: #d0d5ff; font-size: 15px; font-weight: 500; }
+.threads { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 10px; margin: 14px 0 6px; }
+.thread { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 12px 14px; border: 1px solid #34343e; border-radius: 10px; background: #232329; color: #b9bcc6; font-size: 14.5px; line-height: 1.35; text-align: left; }
+.thread b { font-size: 16px; }
+.thread small { margin-top: auto; padding-top: 4px; font-weight: 600; color: var(--link); }
+.more { padding-top: 0; }
+.more > .md { grid-column: 2; }
+.more h3 { margin-top: 8px; }
 
 /* ----- only the usable copy ----- */
 /* fixed and outside the stage: the stage is taller than the screen while a phone shows its browser bar */
@@ -154,15 +163,22 @@ h1 span { padding: 0 .14em .04em; margin-left: -.06em; border-radius: .16em; bac
 #live .log { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #3d3d48 transparent; outline: 0; }
 #rows { min-height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px 0; }
 .up #rows { justify-content: flex-start; }
-.up #rows .msg { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 .act { display: flex; gap: 8px; margin-left: auto; }
 .act > .btn { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 15px; }
 #menu, #again svg { display: none; }
 .phone #again { width: 40px; padding: 0; }
 .phone #again svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .phone #again span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-#live .toc button { cursor: pointer; transition: background .12s; }
-#live .toc button:hover { background: rgb(88 101 242 / .5); }
+#live .thread { cursor: pointer; transition: background .12s, border-color .12s; }
+#live .thread:hover { background: #2b2b33; border-color: #4a4a58; }
+.crumb { padding: 4px 0; border: 0; background: none; color: var(--dim); font-weight: 600; cursor: pointer; transition: color .12s; }
+.crumb:hover { color: #fff; }
+.crumb i { display: none; font-style: normal; font-size: 26px; line-height: 1; }
+.crumb:focus-visible { outline-offset: -3px; }
+.sep { margin: 0 8px; color: var(--dim); }
+.phone .crumb { width: 36px; height: 44px; padding: 0; vertical-align: middle; }
+.phone .crumb i { display: block; font-size: 34px; color: #fff; }
+.phone .crumb span, .phone .crumb + .sep, .phone .nm:has(.crumb)::before { display: none; }
 .top { padding: 26px 18px 14px; }
 .top b { display: block; font-size: clamp(28px, 3vw, 42px); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: #fff; }
 .top p { margin: 8px 0 0; font-size: 17px; color: #b9bcc6; max-width: 52ch; }
