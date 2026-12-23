@@ -1,0 +1,610 @@
+{
+ "pc-wont-turn-on": {
+  "steps": [
+   [
+    "Check the power source",
+    "Plug the PC into a different wall socket without a power strip. Make sure the switch on the back of the power supply (PSU) is on (I, not O)."
+   ],
+   [
+    "Reseat the power cables",
+    "Push the 24-pin motherboard cable and the 8-pin CPU cable in firmly. Both must click. Also check the front-panel power button header."
+   ],
+   [
+    "Strip it down",
+    "Unplug everything except the CPU, one RAM stick, power and the monitor. Boot it. Add parts back one at a time."
+   ],
+   [
+    "Reseat the RAM",
+    "Remove the sticks and press them back in until both clips click. Try one stick per slot if it still fails."
+   ],
+   [
+    "Check the display cable",
+    "Plug the monitor into the graphics card, not the motherboard, unless you have no graphics card."
+   ],
+   [
+    "Reset the BIOS",
+    "Unplug the PC and take out the coin cell battery for one minute, or use the CLR_CMOS jumper. Put it back and try again."
+   ]
+  ],
+  "causes": [
+   [
+    "No lights, no fans",
+    "Power: socket, PSU switch, front panel header",
+    "Check power from the wall to the board"
+   ],
+   [
+    "Fans twitch, then stop",
+    "Short, CPU power cable or faulty part",
+    "Strip down to the minimum"
+   ],
+   [
+    "Fans spin, no picture",
+    "RAM, graphics card or display cable",
+    "Check debug LEDs and reseat"
+   ],
+   [
+    "Turns on, then off after seconds",
+    "Cooler or power problem",
+    "Check cooler mount and CPU cable"
+   ]
+  ]
+ },
+ "no-display-black-screen": {
+  "steps": [
+   [
+    "Check the monitor and the cable",
+    "Make sure the monitor is on and set to the right input (HDMI or DisplayPort). Try another cable, or another monitor or TV."
+   ],
+   [
+    "Use the graphics card port",
+    "If you have a graphics card, plug the cable into the card, not into the motherboard."
+   ],
+   [
+    "Reseat the graphics card",
+    "Push the card into the PCIe slot until the clip clicks. Plug in all of its power cables fully."
+   ],
+   [
+    "Reseat the RAM",
+    "Remove the sticks and press them back in until both clips click. Try one stick at a time."
+   ],
+   [
+    "Look at the motherboard lights",
+    "Many boards have small LEDs or a code display for CPU, DRAM, VGA and BOOT. The one that stays on shows where the start fails."
+   ],
+   [
+    "Reset the BIOS",
+    "Unplug the PC and take out the coin cell battery for one minute, or use the CLR_CMOS jumper, then try again."
+   ]
+  ],
+  "causes": [
+   [
+    "Monitor says No signal",
+    "Cable, input or wrong port",
+    "Use the graphics card port and select the input"
+   ],
+   [
+    "Black screen after the Windows logo",
+    "Graphics driver",
+    "Boot Safe Mode and clean-install the driver"
+   ],
+   [
+    "Debug LED stays on DRAM",
+    "RAM",
+    "Reseat, test one stick"
+   ],
+   [
+    "Debug LED stays on VGA",
+    "Graphics card",
+    "Reseat and check its power cables"
+   ]
+  ]
+ },
+ "pc-restarts-randomly": {
+  "steps": [
+   [
+    "Check the temperatures",
+    "Install HWiNFO or HWMonitor and watch the temperatures under load. A CPU above about 90 °C or a graphics card above about 85 °C points to a cooling problem."
+   ],
+   [
+    "Stop the automatic restart",
+    "Press Win+R, type sysdm.cpl, open Advanced, then Startup and Recovery, Settings. Untick \"Automatically restart\" so you can read the error next time."
+   ],
+   [
+    "Read the crash log",
+    "Open Event Viewer, then Windows Logs, then System. Look for \"Kernel-Power\" event 41 and the events just before it."
+   ],
+   [
+    "Test the power supply",
+    "Reseat the 24-pin and 8-pin cables. If restarts happen when you start a game, a weak or old power supply is a likely cause. Try another one if you can."
+   ],
+   [
+    "Remove overclocks and XMP",
+    "Reset the BIOS to defaults and turn off XMP or EXPO. If the restarts stop, the memory profile or overclock was unstable."
+   ],
+   [
+    "Test the RAM",
+    "Run a memory test, see our guide on testing RAM, and update the BIOS and the graphics driver."
+   ]
+  ],
+  "causes": [
+   [
+    "Restarts only under load",
+    "Power supply or heat",
+    "Check temperatures and power cables"
+   ],
+   [
+    "Blue screen flashes before restart",
+    "Driver, RAM or drive",
+    "Turn off automatic restart and read the code"
+   ],
+   [
+    "Restarts at idle too",
+    "RAM settings or BIOS",
+    "Turn off XMP/EXPO and update the BIOS"
+   ],
+   [
+    "Event 41 Kernel-Power in the log",
+    "Windows only saw an unclean shutdown",
+    "Look for errors just before it"
+   ]
+  ]
+ },
+ "blue-screen-bsod": {
+  "steps": [
+   [
+    "Write down the stop code",
+    "Take a photo of the screen. Note the stop code, such as IRQL_NOT_LESS_OR_EQUAL or SYSTEM_SERVICE_EXCEPTION, and any file name shown."
+   ],
+   [
+    "Undo recent changes",
+    "Think about what changed before the first blue screen: a new driver, program or part. Boot into Safe Mode and remove it or roll the driver back."
+   ],
+   [
+    "Look at the crash dump",
+    "Windows saves crash files in C:\\Windows\\Minidump. A free tool like BlueScreenView shows which driver was involved."
+   ],
+   [
+    "Repair the system files",
+    "Open Command Prompt as administrator and run sfc /scannow. Then run DISM /Online /Cleanup-Image /RestoreHealth and restart."
+   ],
+   [
+    "Test the RAM and the drive",
+    "Bad memory and a failing drive are common causes. See our guide on testing RAM and check the drive with CrystalDiskInfo."
+   ],
+   [
+    "Reinstall the graphics driver",
+    "If the stop code mentions video or nvlddmkm, do a clean GPU driver install as in our guide."
+   ]
+  ],
+  "causes": [
+   [
+    "Same stop code after a driver or Windows update",
+    "The update or driver",
+    "Roll back the driver or uninstall the update"
+   ],
+   [
+    "Different stop codes at random",
+    "Unstable RAM",
+    "Turn off XMP/EXPO and test the RAM"
+   ],
+   [
+    "Blue screens while gaming",
+    "Graphics driver, heat or power",
+    "Clean-install the driver and check temperatures"
+   ],
+   [
+    "Stop code about disk or file system",
+    "Drive or file system errors",
+    "Back up, then check drive health"
+   ]
+  ]
+ },
+ "games-stutter-low-fps": {
+  "steps": [
+   [
+    "Check that the right GPU is used",
+    "The monitor must be plugged into the graphics card. On a laptop, set the game to High performance in Settings, System, Display, Graphics."
+   ],
+   [
+    "Check temperatures and clocks",
+    "If the CPU or GPU gets very hot, it slows itself down. Watch both in HWiNFO while you play."
+   ],
+   [
+    "Update the graphics driver",
+    "Install the newest driver, or do a clean install as in our guide if the problem started after an update."
+   ],
+   [
+    "Close background programs",
+    "Close browsers, overlays and recording tools that you don’t need while you play."
+   ],
+   [
+    "Check the RAM setup",
+    "Use two sticks in the slots your manual recommends, and turn on XMP or EXPO in the BIOS so the RAM runs at its rated speed."
+   ],
+   [
+    "Adjust the game settings",
+    "Lower the resolution or the preset, and cap the FPS slightly under your monitor’s refresh rate. Install the game on an SSD."
+   ]
+  ],
+  "causes": [
+   [
+    "Low FPS in every game",
+    "Wrong GPU, driver or power mode",
+    "Check which GPU is used and update the driver"
+   ],
+   [
+    "FPS drops after some minutes",
+    "Heat",
+    "Check temperatures and clean the dust"
+   ],
+   [
+    "Short freezes while loading new areas",
+    "Slow drive, low RAM or shader compiling",
+    "Install on an SSD and close background programs"
+   ],
+   [
+    "FPS barely changes at lower resolution",
+    "CPU limit",
+    "Lower CPU-heavy settings"
+   ]
+  ]
+ },
+ "windows-11-running-slow": {
+  "steps": [
+   [
+    "Restart and update",
+    "Restart the PC and install all pending updates in Settings, then Windows Update. Many slowdowns come from an update that is half installed."
+   ],
+   [
+    "Find what uses the resources",
+    "Press Ctrl+Shift+Esc to open Task Manager. Sort by CPU, Memory and Disk to see what is heavy. Open the Startup apps tab and turn off what you don’t need."
+   ],
+   [
+    "Free some disk space",
+    "Keep at least 15 percent of the system drive free. Use Settings, System, Storage, and clean the temporary files."
+   ],
+   [
+    "Check the drive",
+    "Windows should be on an SSD. Check the drive health with CrystalDiskInfo. A drive at 100 percent usage in Task Manager is a bad sign."
+   ],
+   [
+    "Scan for malware",
+    "Open Windows Security and run a full scan. A Microsoft Defender Offline scan can also catch hidden threats."
+   ],
+   [
+    "Set the power mode",
+    "Go to Settings, System, Power and choose Best performance. On a laptop, plug in the charger."
+   ]
+  ],
+  "causes": [
+   [
+    "Slow right after startup",
+    "Too many startup apps",
+    "Disable them in Task Manager"
+   ],
+   [
+    "Disk at 100% all the time",
+    "Slow or failing drive, indexing or updates",
+    "Check drive health, move to an SSD"
+   ],
+   [
+    "Memory nearly full",
+    "Not enough RAM for the programs",
+    "Close apps or add RAM"
+   ],
+   [
+    "Fan loud while doing nothing",
+    "Background process or malware",
+    "Check Task Manager and scan"
+   ]
+  ]
+ },
+ "gpu-not-detected": {
+  "steps": [
+   [
+    "Look in Device Manager and the BIOS",
+    "Open Device Manager and check Display adapters. In the BIOS, look for the card among the PCIe devices."
+   ],
+   [
+    "Reseat the card",
+    "Power off, unplug, and push the card into the slot until the clip clicks. Make sure the card is screwed to the case."
+   ],
+   [
+    "Check all power cables",
+    "Plug in every PCIe power connector of the card. Avoid splitters. With a 12-pin cable, push it in all the way."
+   ],
+   [
+    "Check the monitor cable",
+    "The cable must be in the graphics card, not in the motherboard."
+   ],
+   [
+    "Install the driver cleanly",
+    "Do a clean driver install as in our guide, so old files don’t block the card."
+   ],
+   [
+    "Update the BIOS and check PCIe",
+    "Update the BIOS. Make sure the slot is not set to a mode your card can’t use, and turn on Above 4G Decoding if the board offers it."
+   ],
+   [
+    "Test the card elsewhere",
+    "If you can, try the card in another PC. That shows whether the card or the system is at fault."
+   ]
+  ],
+  "causes": [
+   [
+    "Not in BIOS and not in Windows",
+    "Seating, power, slot or dead card",
+    "Reseat, check power cables, try another slot or PC"
+   ],
+   [
+    "In BIOS but not in Windows",
+    "Driver",
+    "Clean-install the driver"
+   ],
+   [
+    "Shown as Microsoft Basic Display Adapter",
+    "No proper driver installed",
+    "Install the driver from NVIDIA, AMD or Intel"
+   ],
+   [
+    "Disappears under load",
+    "Power or heat",
+    "Check PSU, cables and temperatures"
+   ]
+  ]
+ },
+ "high-cpu-temperature": {
+  "steps": [
+   [
+    "Measure first",
+    "Use HWiNFO and note the idle and load temperatures. Roughly 30 to 50 °C idle and 60 to 85 °C in games is normal. Around 95 °C the CPU slows itself down."
+   ],
+   [
+    "Clean the dust",
+    "Shut the PC down and unplug it. Blow dust out of the fans and heatsinks with compressed air. Hold the fan blades still so they don’t overspin."
+   ],
+   [
+    "Check the cooler mount",
+    "The cooler must sit flat and tight on the CPU. Remove any plastic film from the cold plate. An AIO pump must be plugged into a pump header and run at full speed."
+   ],
+   [
+    "Replace the thermal paste",
+    "If the paste is several years old or you remounted the cooler, clean it off and apply a pea-sized dot of new paste."
+   ],
+   [
+    "Fix airflow and fan curve",
+    "Use front fans as intake and rear or top fans as exhaust. Set a fan curve in the BIOS so the fans speed up as the CPU gets warmer."
+   ],
+   [
+    "Check BIOS power settings",
+    "Turn off overclocks and automatic overvoltage. A small undervolt or lower power limit can cut the temperature a lot."
+   ]
+  ],
+  "causes": [
+   [
+    "Hot right after boot, idle",
+    "Cooler not mounted, pump or fan not running",
+    "Check the mount, plastic film and fan or pump"
+   ],
+   [
+    "Slowly got hotter over months",
+    "Dust or old thermal paste",
+    "Clean, then replace the paste"
+   ],
+   [
+    "Hot only under heavy load",
+    "Weak cooler, airflow or high power limits",
+    "Improve airflow and check BIOS power settings"
+   ]
+  ]
+ },
+ "loud-pc-fans": {
+  "steps": [
+   [
+    "Find the noisy part",
+    "Check the fan speeds in HWiNFO and listen closely. The graphics card, the CPU cooler, the case fans and the power supply can all be the source."
+   ],
+   [
+    "Clean the dust",
+    "Shut the PC down and blow the dust out of the fans, filters and heatsinks. Hold the fan blades still while you do it."
+   ],
+   [
+    "Check the temperatures",
+    "If the CPU or GPU is hot, the fans have to spin fast. Fix the cooling first, see our guide on high CPU temperatures."
+   ],
+   [
+    "Set a smoother fan curve",
+    "In the BIOS or a tool like Fan Control, set a low speed at idle and raise it slowly with the temperature. Big jumps make the noise come and go."
+   ],
+   [
+    "Check for rattles",
+    "Tighten loose screws and move cables away from the fan blades. Rubber fan mounts cut vibration."
+   ],
+   [
+    "Replace a worn fan",
+    "Grinding or clicking means a worn bearing. Replace it with a fan of the same size, usually 120 or 140 mm."
+   ]
+  ],
+  "causes": [
+   [
+    "Loud only in games",
+    "Normal load or high temperatures",
+    "Check temperatures and set a fan curve"
+   ],
+   [
+    "Loud at idle",
+    "Background load, dust or fixed fan speed",
+    "Check Task Manager and BIOS fan mode"
+   ],
+   [
+    "Rattling or grinding",
+    "Loose part, cable or worn bearing",
+    "Secure cables or replace the fan"
+   ],
+   [
+    "High-pitched whine only under load",
+    "Often coil whine, not a fan",
+    "Limit the frame rate"
+   ]
+  ]
+ },
+ "ssd-not-showing": {
+  "steps": [
+   [
+    "Check the BIOS first",
+    "If the BIOS lists the drive, the hardware works and the problem is in Windows. If not, check the connection."
+   ],
+   [
+    "Check cables and slot",
+    "A SATA drive needs a data cable and a power cable. An NVMe drive must sit fully in the M.2 slot and be screwed down. Some boards turn off SATA ports when an M.2 slot is used, so check the manual."
+   ],
+   [
+    "Open Disk Management",
+    "Press Win+X and open Disk Management. A new drive shows as not initialized or as unallocated space."
+   ],
+   [
+    "Initialize and format a new drive",
+    "Right-click the drive, initialize it as GPT, then create a new simple volume. This deletes everything on it, so only do it on an empty drive."
+   ],
+   [
+    "Assign a drive letter",
+    "If the drive is healthy but has no letter, right-click it and use Change Drive Letter and Paths."
+   ],
+   [
+    "Update drivers and try another port",
+    "Install the chipset and storage drivers from your motherboard maker, and try another port or another PC."
+   ]
+  ],
+  "causes": [
+   [
+    "Missing in BIOS",
+    "Cable, slot, disabled port or dead drive",
+    "Reseat, try another slot or port"
+   ],
+   [
+    "In Disk Management as Not Initialized",
+    "New drive",
+    "Initialize and create a volume"
+   ],
+   [
+    "Has a volume but no letter",
+    "No drive letter",
+    "Assign a letter"
+   ],
+   [
+    "Shows as RAW",
+    "Damaged or unknown file system",
+    "Do not format if it holds data; ask first"
+   ]
+  ]
+ },
+ "wifi-slow-or-dropping": {
+  "steps": [
+   [
+    "Test another way",
+    "Connect the PC with a network cable, or test another device on the same Wi-Fi. This shows whether the problem is the PC or the network."
+   ],
+   [
+    "Restart router and PC",
+    "Unplug the router for 30 seconds, plug it back in and restart the PC."
+   ],
+   [
+    "Use 5 GHz and get closer",
+    "Connect to the 5 GHz network if you have one. It is faster, but walls weaken it, so move closer or move the router."
+   ],
+   [
+    "Update the network driver",
+    "Download the Wi-Fi driver from the maker of your motherboard or adapter and install it."
+   ],
+   [
+    "Turn off adapter power saving",
+    "Open Device Manager, then Network adapters, open the Wi-Fi adapter, go to Power Management and untick \"Allow the computer to turn off this device\"."
+   ],
+   [
+    "Change the router channel",
+    "In the router settings, pick a less crowded channel, or set it to auto. On 2.4 GHz, channels 1, 6 and 11 work best."
+   ],
+   [
+    "Reset the network",
+    "As a last step, use Settings, Network and internet, Advanced network settings, Network reset, then restart."
+   ]
+  ],
+  "causes": [
+   [
+    "All devices slow",
+    "Router or internet provider",
+    "Restart the router and test by cable"
+   ],
+   [
+    "Only this PC slow",
+    "Adapter driver, antennas or power saving",
+    "Update the driver, attach antennas"
+   ],
+   [
+    "Fast near the router, slow far away",
+    "Weak signal",
+    "Move closer, use 5 GHz only at short range"
+   ],
+   [
+    "Drops after sleep or idle",
+    "Adapter power saving",
+    "Turn power saving off"
+   ]
+  ]
+ },
+ "pc-build-checklist": {
+  "steps": [
+   [
+    "Set the budget and the use",
+    "Decide what the PC is for (gaming, work, both) and a total price. For gaming, spend most on the graphics card."
+   ],
+   [
+    "Check the CPU socket",
+    "The CPU and motherboard must use the same socket, and the BIOS must support that CPU."
+   ],
+   [
+    "Check the RAM type",
+    "The board is either DDR4 or DDR5. They don’t fit each other. Two sticks are better than one for speed."
+   ],
+   [
+    "Size the power supply",
+    "Use the graphics card maker’s recommended wattage. Buy a known brand, because a cheap PSU can damage other parts."
+   ],
+   [
+    "Check case fit",
+    "Check the graphics card length, CPU cooler height and radiator size against the case specs."
+   ],
+   [
+    "Plan storage and cooling",
+    "Use an NVMe SSD for Windows. Make sure the case has airflow and the cooler suits the CPU."
+   ]
+  ],
+  "causes": [
+   [
+    "CPU and motherboard",
+    "Same socket, supported chipset",
+    "BIOS may need an update for a new CPU"
+   ],
+   [
+    "RAM and motherboard",
+    "DDR4 or DDR5 as the board requires",
+    "Buy one matched kit"
+   ],
+   [
+    "Graphics card and case",
+    "Card length and thickness fit",
+    "Check power connectors too"
+   ],
+   [
+    "Cooler and case",
+    "Cooler height or radiator size fits",
+    "Check RAM clearance"
+   ],
+   [
+    "Power supply",
+    "Enough wattage for CPU plus GPU with headroom",
+    "Follow the GPU maker’s recommendation"
+   ]
+  ]
+ }
+}

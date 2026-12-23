@@ -1,52 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Relics Tech Support tour</title>
-<meta name="claude:search" content="A website that feels like a chat app. The hero is a camera flight through a rebuilt Discord server for PC help, driven by scrolling or a play button. The window it lands in is usable: channels, staff handbooks posted as messages, and a bot that answers /getstarted. Dark ground, coral disc. Also: product tour, trailer, landing page.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="theme-color" content="#061622">
-<link rel="icon" href="logo.png">
-<link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tour.css?v=4">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ff9d86">
+<title>What is wrong with your PC? | Relics Tech Support</title>
+<meta name="description" content="Find out which part of your PC causes the problem and work through the fixes one by one.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v=1">
 </head>
 <body>
-<main id="tour" aria-label="Tour of the Discord server">
-  <div id="stage">
-    <div id="sway" aria-hidden="true">
-      <div id="world">
-        <div id="arc"></div>
-        <div id="disc"></div>
-        <div id="win"><div class="z"><div class="status">4:12<svg viewBox="0 0 58 14"><path d="M1 9h3v4H1zM6 6.5h3V13H6zM11 4h3v9h-3zM16 1h3v12h-3z"/><rect x="31.5" y="2.5" width="22" height="10" rx="3" fill="none" stroke="currentColor"/><path d="M33.5 4.5h14v6h-14zM55 5.5h1.5v4H55z"/></svg></div><div class="app"></div></div></div>
-        <div id="card"><div class="z"></div></div>
-        <div id="ring"></div>
-        <svg id="mouse" viewBox="0 0 24 28"><path d="M4 2v20l5.2-4.6 3.3 7.6 3.6-1.6-3.3-7.4H20z"/></svg>
-      </div>
-    </div>
-    <header>
-      <img src="av/relics.webp" alt="" width="40" height="40">
-      <b>Relics Tech Support</b>
-      <a class="btn" href="https://discord.gg/GBMChN9PAj" rel="noopener">Join</a>
-    </header>
-    <div id="hero">
-      <h1>PC help from <span>@real people</span></h1>
-      <p>Builds, upgrades and repairs. Ask in our Discord and a specialist answers.</p>
-      <div>
-        <button class="btn" id="watch" type="button">Fly through the server</button>
-        <button class="btn ghost" id="skip" type="button">Skip to the channels</button>
-      </div>
-    </div>
-    <div id="bar">
-      <p id="caption"></p>
-      <div>
-        <button id="play" type="button" aria-label="Play the tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
-        <nav id="chapters" aria-label="Tour chapters"></nav>
-      </div>
-    </div>
-  </div>
+<canvas id="city" aria-hidden="true"></canvas>
+<div id="haze" aria-hidden="true"></div>
+<div id="signs" aria-hidden="true"></div>
+<header><a href="#" class="brand"><img src="icon.svg" alt="" width="34" height="34"><span>Relics Tech Support</span></a></header>
+<main id="page">
+  <h1>Your PC is a city. Something is stuck.</h1>
+  <p>This page needs JavaScript to walk you through the fixes. All of them are also in <a href="https://relicstech.site/guides/">our written guides</a>.</p>
 </main>
-<div id="after"><div id="live" class="app" inert></div></div>
-<script src="tour.js?v=4"></script>
+<script type="module" src="app.js?v=1"></script>
 </body>
 </html>
