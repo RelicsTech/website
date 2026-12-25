@@ -9,6 +9,7 @@ Static site for [relicstech.site](https://relicstech.site), served by GitHub Pag
 | `guides/` | Short public PC help guides (hub + 8 guides, HowTo structured data), listed in the sitemap |
 | `assets/og/` | One 1200x630 share image per page (referenced by og:image/twitter:image) |
 | `onemoreshift/` | Forwarding page only: the One More Shift site lives in `weewooo/onemoreshift` (onemoreshift.relicstech.site) |
+| `infiniteroads/` | Built copy of the Infinite Roads game; the source lives in `RelicsTech/infinite-roads`. Do not edit here: run `npm run build` there and replace this folder with `dist/` |
 | `apply/` | Staff application and ban appeal forms (`staff/`, `appeal/`; `noindex`, not linked). Questions, on/off and submissions come from the dashboard server; `forms.js`/`forms.css` are copies from the bot-dashboard repository |
 | `dashboard/` | Staff dashboard placeholder, the only page behind login |
 | `login/` | Staff login page (Discord) |
