@@ -1,0 +1,20 @@
+Surface photography used for UV mapping and material relief only.
+Unsplash License — https://unsplash.com/license
+
+card.webp — https://unsplash.com/photos/a-black-graphics-card-with-three-fans-R3IEBw_FoPk
+cooler.webp — https://unsplash.com/photos/computer-cpu-cooler-with-fan-on-yellow-background-IM_LiPw6Pzk
+keyboard.webp — https://unsplash.com/photos/mechanical-keyboard-in-black-and-white-with-a-metallic-knob-Hn_Zl6XjwBQ
+matte.webp — https://unsplash.com/photos/a-close-up-of-a-black-textured-surface-LMPr8P6fNI0
+mouse.webp — https://unsplash.com/photos/black-computer-mouse-on-a-bright-yellow-background-PMx8_4d5W0o
+pad.webp — https://unsplash.com/photos/white-xbox-one-game-controller-G_54j8aD43U
+pcb.webp — https://unsplash.com/photos/a-close-up-of-a-computer-motherboard-on-a-table-mQxGp9G5Hug
+plate.webp — https://unsplash.com/photos/a-textured-metallic-surface-with-scratches-AFKX0ei32lA
+psu.webp — https://unsplash.com/photos/black-computer-power-supply-unit-with-cables-E2aPGg02QdI
+ram.webp — https://unsplash.com/photos/orDa1I8NN6g
+router.webp — https://unsplash.com/photos/white-and-black-modem-router-with-four-lights-syCXK9WndqQ
+stick.webp — https://unsplash.com/photos/a-close-up-of-a-computer-motherboard-NrgmyTkyKC4
+
+Leather surface — Rob Tuytel, Poly Haven, CC0
+https://polyhaven.com/a/fabric_leather_01
+
+Hero workspace photograph — https://unsplash.com/photos/gvptKmonylk (Unsplash License). Screen content is a fictional support example.

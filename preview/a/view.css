@@ -1,0 +1,26 @@
+@media (min-width: 821px) and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+.bar .brand {margin-right:0}
+.bar .old-view {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0 8px;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 10px;
+  background: #ff987e;
+  color: #242429;
+  font: 700 1rem var(--cond);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.bar .old-view:hover {background: #fff}
+@media (max-width: 1180px) {
+  .bar .links {display:none}
+  .bar .menu {display:block}
+}
+@media (max-width: 530px) {
+  .bar .brand span {display:none}
+  .bar .old-view {padding: 0 10px; margin: 0 auto 0 3px; font-size: .92rem}
+}
